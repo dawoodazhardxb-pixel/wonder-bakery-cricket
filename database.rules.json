@@ -2,11 +2,11 @@
   "rules": {
     "wbct26": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'PUT-SCORER-EMAIL-HERE'"
+      ".write": "auth != null && auth.token.email == 'scorer@wonder-bakery-cricket.firebaseapp.com'"
     },
     "wbct26rev": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'PUT-SCORER-EMAIL-HERE'"
+      ".write": "auth != null && auth.token.email == 'scorer@wonder-bakery-cricket.firebaseapp.com'"
     }
   }
 }
