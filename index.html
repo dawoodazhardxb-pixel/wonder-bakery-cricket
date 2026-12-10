@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wonder Bakery Cricket 2026 · Live</title>
+<meta name="description" content="Live cricket scoreboard for a company knockout tournament: ball-by-ball score, this over, batters and bowlers, full scorecard, bracket, team squads, awards and rules. The organizer scores from a password-locked scorer console and the score updates for everyone viewing the link. Looks like a broadcast score bug in amber and charcoal.">
+<meta name="theme-color" content="#F2B33D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23F2B33D%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%2316191E%22%3EWB%3C/text%3E%3C/svg%3E">
+<script src="config.js"></script>
+<script src="support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+body{margin:0;background:#ECEEF1;color:#16191E;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+button,input,select{font-family:inherit}
+a{color:#8F5A00;text-decoration:none}
+a:hover{color:#6B4300}
+@keyframes wbpulse{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#ECEEF1;color:#16191E">
+
+<header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.94);backdrop-filter:blur(10px);border-bottom:1px solid #D9DDE3">
+  <div style="max-width:1200px;margin:0 auto;padding:10px clamp(12px,3vw,28px);display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:40px;height:40px;border-radius:8px;background:#F2B33D;color:#16191E;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:20px">WB</div>
+      <div style="display:flex;flex-direction:column;line-height:1.15">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase">Wonder Bakery</span>
+        <span style="font-size:11px;color:#5A626D;letter-spacing:.12em;text-transform:uppercase">Cricket Tournament 2026</span>
+      </div>
+    </div>
+    <nav style="display:flex;gap:4px;overflow-x:auto;max-width:100%;background:#F1F2F4;border:1px solid #D9DDE3;border-radius:10px;padding:4px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+        <button onClick="{{ t.onClick }}" style="display:flex;align-items:center;gap:7px;white-space:nowrap;border:none;cursor:pointer;padding:9px 12px;border-radius:7px;font-weight:700;font-size:14px;background:{{ t.bg }};color:{{ t.fg }}">{{ t.icon }}<span>{{ t.label }}</span></button>
+      </sc-for>
+    </nav>
+  </div>
+</header>
+
+<section style="max-width:1200px;margin:0 auto;padding:16px clamp(12px,3vw,28px) 0;width:100%">
+  <div style="position:relative;overflow:hidden;border-radius:16px;border:1px solid #D9DDE3;background:#FFFFFF;padding:clamp(18px,4vw,34px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end">
+    <div style="position:absolute;right:-40px;top:0;bottom:0;width:340px;background:repeating-linear-gradient(-60deg, rgba(242,179,61,0.22) 0 2px, transparent 2px 14px);pointer-events:none"></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;max-width:680px">
+      <span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">{{ ic.pin }}Dubai Investments Park (DIP), Dubai</span>
+      <h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(28px,5vw,54px);line-height:.98;text-transform:uppercase;text-wrap:balance">Wonder Bakery Cricket Tournament 2026</h1>
+      <span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:clamp(30px,4.6vw,46px);color:#9A5F00;line-height:1">be ambitious</span>
+    </div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;gap:8px">
+      <div style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid #D9DDE3;border-radius:10px;background:#F5F6F8">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">Match Day 1</span>
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">Sat 12 Dec</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid #D9DDE3;border-radius:10px;background:#F5F6F8">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">Match Day 2</span>
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">Sat 19 Dec</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid #D9DDE3;border-radius:10px;background:#F5F6F8">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">Format</span>
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">{{ maxOv }} overs a side</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main style="max-width:1200px;margin:0 auto;padding:16px clamp(12px,3vw,28px) 48px;width:100%;flex:1">
+
+<sc-if value="{{ isLive }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Live Scoreboard" style="display:flex;flex-direction:column;gap:14px">
+  <sc-if value="{{ hasView }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:4px;min-width:0">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <sc-if value="{{ v.isLiveNow }}"><span style="display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:6px;background:#FDECEC;color:#B4232A;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">{{ liveDot }}Live</span></sc-if>
+          <sc-if value="{{ v.isDone }}"><span style="padding:5px 10px;border-radius:6px;background:#FDF3DC;color:#8F5A00;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Result</span></sc-if>
+          <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.03em">{{ v.title }}</span>
+        </div>
+        <span style="font-size:13px;color:#5A626D;font-weight:500">{{ v.meta }}</span>
+      </div>
+      <select value="{{ viewSel }}" onChange="{{ onViewChange }}" style="max-width:100%;background:#FFFFFF;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:10px 12px;font-size:14px">
+        <sc-for list="{{ viewOptions }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+      </select>
+    </div>
+
+    <div style="border-radius:14px;overflow:hidden;border:1px solid #D9DDE3;background:#FFFFFF">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:clamp(16px,3vw,28px)">
+        <div style="display:flex;align-items:center;gap:14px;min-width:0">
+          <div style="width:62px;height:62px;border-radius:12px;background:#F5F6F8;border:1px solid #D9DDE3;display:flex;align-items:center;justify-content:center;font-size:34px;flex-shrink:0">{{ v.bat.emoji }}</div>
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">Batting · {{ v.innLabel }}</span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.05;text-transform:uppercase">{{ v.bat.name }}</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:14px">
+          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(60px,9vw,92px);line-height:.9;font-variant-numeric:tabular-nums">{{ v.score }}</span>
+          <div style="display:flex;flex-direction:column">
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:28px;font-variant-numeric:tabular-nums">{{ v.overs }}<span style="color:#8A919B"> / {{ maxOv }}</span></span>
+            <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">Overs</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">Bowling</span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase;text-align:right">{{ v.bowl.name }}</span>
+          </div>
+          <div style="width:46px;height:46px;border-radius:10px;background:#F5F6F8;border:1px solid #D9DDE3;display:flex;align-items:center;justify-content:center;font-size:26px">{{ v.bowl.emoji }}</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));border-top:1px solid #E3E6EA;background:#F8F9FA">
+        <sc-for list="{{ v.strip }}" as="c" hint-placeholder-count="4">
+          <div style="padding:12px 18px;border-right:1px solid #E3E6EA;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">{{ c.l }}</span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:28px;font-variant-numeric:tabular-nums;color:{{ c.c }}">{{ c.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ v.freeHit }}"><div style="background:#D92D35;color:#FFFFFF;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px"><span style="display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed';font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase">{{ ic.zap }}Free hit</span><span style="font-weight:600;font-size:15px">Next ball after a no-ball. Batter can only be out run out.</span></div></sc-if>
+      <div style="background:#F2B33D;color:#16191E;padding:12px 20px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px">{{ ic.target }}<span style="text-wrap:pretty">{{ v.ticker }}</span></div>
+    </div>
+
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase">This over <span style="color:#5A626D">· {{ v.overNo }}</span></span>
+        <span style="font-size:14px;color:#5A626D;font-weight:600">{{ v.overRuns }}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ v.thisOver }}" as="b" hint-placeholder-count="6">
+          <span style="min-width:44px;height:44px;padding:0 8px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:20px;background:{{ b.bg }};color:{{ b.fg }};border:1.5px solid {{ b.bd }}">{{ b.t }}</span>
+        </sc-for>
+        <sc-if value="{{ v.noThisOver }}"><span style="color:#8A919B;font-size:14px">Waiting for the first ball.</span></sc-if>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px">
+      <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase">Batters</span>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 40px 32px 32px 52px;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A919B;padding-bottom:8px;border-bottom:1px solid #E3E6EA">
+          <span>Batter</span><span style="text-align:right">R</span><span style="text-align:right">B</span><span style="text-align:right">4s</span><span style="text-align:right">6s</span><span style="text-align:right">SR</span>
+        </div>
+        <sc-for list="{{ v.crease }}" as="b" hint-placeholder-count="2">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 40px 32px 32px 52px;gap:8px;font-size:16px;font-variant-numeric:tabular-nums;color:{{ b.fg }}">
+            <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.name }}{{ b.star }}</span><span style="text-align:right;font-weight:700">{{ b.r }}</span><span style="text-align:right">{{ b.b }}</span><span style="text-align:right">{{ b.f4 }}</span><span style="text-align:right">{{ b.s6 }}</span><span style="text-align:right">{{ b.sr }}</span>
+          </div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid #E3E6EA;font-size:13px;color:#5A626D"><span>Partnership {{ v.part }}</span><span style="text-align:right">{{ v.lastOut }}</span></div>
+      </div>
+      <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase">Bowling · {{ v.bowl.name }}</span>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 32px 36px 32px 52px;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A919B;padding-bottom:8px;border-bottom:1px solid #E3E6EA">
+          <span>Bowler</span><span style="text-align:right">O</span><span style="text-align:right">M</span><span style="text-align:right">R</span><span style="text-align:right">W</span><span style="text-align:right">Econ</span>
+        </div>
+        <sc-for list="{{ v.bowlers }}" as="b" hint-placeholder-count="2">
+          <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 32px 36px 32px 52px;gap:8px;font-size:15px;font-variant-numeric:tabular-nums;color:{{ b.fg }}">
+            <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.name }}{{ b.star }}</span><span style="text-align:right">{{ b.o }}</span><span style="text-align:right">{{ b.m }}</span><span style="text-align:right">{{ b.r }}</span><span style="text-align:right;font-weight:700">{{ b.w }}</span><span style="text-align:right">{{ b.econ }}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ v.noBowlers }}"><span style="color:#8A919B;font-size:14px">No balls bowled yet.</span></sc-if>
+      </div>
+    </div>
+
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 28px">
+      <sc-for list="{{ v.details }}" as="r" hint-placeholder-count="6">
+        <div style="display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #EDEFF2;font-size:15px">
+          <span style="color:#5A626D">{{ r.l }}</span><span style="font-weight:600;text-align:right">{{ r.v }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <button onClick="{{ toggleFull }}" style="align-self:flex-start;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;border:1.5px solid #16191E;background:#FFFFFF;color:#16191E;font-weight:700;font-size:15px;cursor:pointer">{{ fullIcon }}{{ fullLabel }}</button>
+
+    <sc-if value="{{ showFull }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px">
+        <sc-for list="{{ full }}" as="f">
+          <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;overflow:hidden;display:flex;flex-direction:column">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:#F5F6F8;border-bottom:1px solid #D9DDE3">
+              <div style="display:flex;flex-direction:column">
+                <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">{{ f.label }}</span>
+                <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">{{ f.emoji }} {{ f.name }}</span>
+              </div>
+              <div style="display:flex;align-items:baseline;gap:6px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px">{{ f.score }}</span><span style="color:#5A626D;font-size:14px">{{ f.overs }}</span></div>
+            </div>
+            <div style="padding:14px 18px;display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;flex-direction:column;gap:0">
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) 36px 36px 28px 28px 48px;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A919B;padding-bottom:6px;border-bottom:1px solid #E3E6EA">
+                  <span>Batter</span><span style="text-align:right">R</span><span style="text-align:right">B</span><span style="text-align:right">4s</span><span style="text-align:right">6s</span><span style="text-align:right">SR</span>
+                </div>
+                <sc-for list="{{ f.batters }}" as="b">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) 36px 36px 28px 28px 48px;gap:6px;padding:8px 0;border-bottom:1px solid #EDEFF2;font-size:14px;font-variant-numeric:tabular-nums;align-items:center">
+                    <div style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700">{{ b.name }}</span><span style="font-size:12px;color:#5A626D">{{ b.how }}</span></div>
+                    <span style="text-align:right;font-weight:700">{{ b.r }}</span><span style="text-align:right">{{ b.b }}</span><span style="text-align:right">{{ b.f4 }}</span><span style="text-align:right">{{ b.s6 }}</span><span style="text-align:right">{{ b.sr }}</span>
+                  </div>
+                </sc-for>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EDEFF2;font-size:14px"><span style="color:#5A626D">Extras <span style="font-size:12px">({{ f.exText }})</span></span><span style="font-weight:700">{{ f.exT }}</span></div>
+                <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:15px;font-weight:700"><span>Total</span><span>{{ f.score }} {{ f.overs }} · RR {{ f.rr }}</span></div>
+                <sc-if value="{{ f.hasDnb }}"><span style="font-size:13px;color:#5A626D;line-height:1.5"><b style="color:#16191E">Did not bat:</b> {{ f.dnb }}</span></sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">Fall of wickets</span>
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  <sc-for list="{{ f.fow }}" as="w">
+                    <span style="padding:6px 10px;border-radius:6px;background:#F5F6F8;border:1px solid #D9DDE3;font-size:13px"><b>{{ w.t }}</b> <span style="color:#5A626D">{{ w.sub }}</span></span>
+                  </sc-for>
+                  <sc-if value="{{ f.noFow }}"><span style="color:#8A919B;font-size:13px">No wickets fallen.</span></sc-if>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 32px 36px 32px 52px;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A919B;padding-bottom:6px;border-bottom:1px solid #E3E6EA">
+                  <span>Bowler</span><span style="text-align:right">O</span><span style="text-align:right">M</span><span style="text-align:right">R</span><span style="text-align:right">W</span><span style="text-align:right">Econ</span>
+                </div>
+                <sc-for list="{{ f.bowlers }}" as="b">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) 40px 32px 36px 32px 52px;gap:8px;font-size:14px;font-variant-numeric:tabular-nums">
+                    <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ b.name }}</span><span style="text-align:right">{{ b.o }}</span><span style="text-align:right">{{ b.m }}</span><span style="text-align:right">{{ b.r }}</span><span style="text-align:right;font-weight:700">{{ b.w }}</span><span style="text-align:right">{{ b.econ }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <span style="font-size:13px;color:#5A626D">{{ f.times }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </sc-if>
+
+  <sc-if value="{{ noView }}">
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:clamp(22px,5vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+      <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">No match in progress</span>
+      <sc-if value="{{ hasNext }}">
+        <span style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8F5A00">Next up · {{ nextUp.title }}</span>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(28px,4.5vw,44px);text-transform:uppercase;line-height:1">
+          <span>{{ nextUp.a.emoji }} {{ nextUp.a.name }}</span><span style="color:#8A919B;font-size:24px">vs</span><span>{{ nextUp.b.emoji }} {{ nextUp.b.name }}</span>
+        </div>
+        <span style="display:flex;align-items:center;gap:8px;color:#5A626D;font-size:15px">{{ ic.clock }}{{ nextUp.when }}</span>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFix }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Fixtures and Bracket" style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase">Knockout bracket</span>
+    <button onClick="{{ toggleManual }}" disabled="{{ manualDisabled }}" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1.5px solid {{ manualBd }};background:{{ manualBg }};color:{{ manualFg }};font-weight:700;font-size:14px;cursor:pointer">{{ ic.flag }}{{ manualLabel }}</button>
+  </div>
+  <sc-if value="{{ manual }}"><span style="font-size:14px;color:#8F5A00;font-weight:600">Tap a team to set it as the winner. Tap again to clear a manual result.</span></sc-if>
+  <div style="overflow-x:auto;padding-bottom:6px">
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(270px,1fr));gap:36px;min-width:880px">
+      <sc-for list="{{ cols }}" as="col" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:3px solid #F2B33D">
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">{{ col.title }}</span>
+            <span style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">{{ col.sub }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-around;gap:16px;flex:1">
+            <sc-for list="{{ col.cards }}" as="c">
+              <div style="position:relative;border-radius:12px;border:1.5px solid {{ c.bd }};background:#FFFFFF">
+                <sc-if value="{{ c.stub }}"><div style="position:absolute;right:-38px;top:50%;width:36px;height:2px;background:#C3C8CF"></div></sc-if>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #E3E6EA">
+                  <span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A626D">{{ c.title }}</span>
+                  <span style="padding:3px 8px;border-radius:5px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:{{ c.sBg }};color:{{ c.sFg }}">{{ c.status }}</span>
+                </div>
+                <sc-for list="{{ c.rows }}" as="r">
+                  <button onClick="{{ r.onClick }}" disabled="{{ r.disabled }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;border:none;border-bottom:1px solid #EDEFF2;background:{{ r.bg }};color:{{ r.fg }};text-align:left;font-size:15px;font-weight:700;cursor:{{ r.cursor }}">
+                    <span style="font-size:20px;width:24px;text-align:center">{{ r.emoji }}</span>
+                    <span style="flex:1;min-width:0">{{ r.name }}</span>
+                    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px;font-variant-numeric:tabular-nums">{{ r.score }}</span>
+                    <sc-if value="{{ r.isW }}"><span style="color:#9A5F00">{{ ic.trophy }}</span></sc-if>
+                  </button>
+                </sc-for>
+                <div style="padding:8px 14px;font-size:12px;color:#5A626D;min-height:32px">{{ c.foot }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTeams }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Teams" style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase">Team squads</span>
+    <span style="font-size:14px;color:#5A626D">13-player squads · 11 play each match</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
+    <sc-for list="{{ teamsView }}" as="t" hint-placeholder-count="8">
+      <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:#F5F6F8;border-bottom:1px solid #D9DDE3">
+          <span style="font-size:30px">{{ t.emoji }}</span>
+          <div style="display:flex;flex-direction:column;min-width:0">
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase;line-height:1.1">{{ t.name }}</span>
+            <span style="font-size:12px;font-weight:600;color:#5A626D;letter-spacing:.06em;text-transform:uppercase">{{ t.dept }} Dept.</span>
+          </div>
+        </div>
+        <div style="padding:6px 16px 12px">
+          <sc-for list="{{ t.players }}" as="p">
+            <div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #EDEFF2;font-size:15px">
+              <span style="width:22px;color:#8A919B;font-variant-numeric:tabular-nums;font-size:13px">{{ p.n }}</span>
+              <span style="flex:1;font-weight:600">{{ p.name }}</span>
+              <sc-if value="{{ p.hasRole }}"><span style="padding:2px 7px;border-radius:5px;background:#FDF3DC;color:#8F5A00;font-size:11px;font-weight:800;letter-spacing:.06em">{{ p.role }}</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAwards }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Awards" style="display:flex;flex-direction:column;gap:14px">
+  <div style="border-radius:14px;border:1.5px solid #E8B04A;background:#FFFFFF;padding:clamp(18px,4vw,28px);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">{{ ic.award }}Player of the Series · leader</span>
+      <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(30px,5vw,46px);text-transform:uppercase;line-height:1">{{ pos.name }}</span>
+      <span style="font-size:15px;color:#5A626D;font-weight:600">{{ pos.team }}</span>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <sc-for list="{{ pos.stats }}" as="s">
+        <div style="display:flex;flex-direction:column;padding:10px 16px;border-radius:10px;background:#F5F6F8;border:1px solid #E3E6EA;min-width:84px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">{{ s.l }}</span>
+          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px">{{ s.v }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px">
+    <sc-for list="{{ boards }}" as="bd" hint-placeholder-count="2">
+      <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase;padding-bottom:6px">{{ bd.title }}</span>
+        <sc-for list="{{ bd.rows }}" as="r">
+          <div style="display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EDEFF2">
+            <span style="font-family:'Barlow Condensed';font-weight:800;font-size:18px;color:#8F5A00">{{ r.rank }}</span>
+            <div style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700;font-size:15px">{{ r.name }}</span><span style="font-size:12px;color:#5A626D">{{ r.team }} · {{ r.sub }}</span></div>
+            <span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px">{{ r.v }}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ bd.empty }}"><span style="color:#8A919B;font-size:14px">No matches played yet.</span></sc-if>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase;padding-bottom:6px">Player of the Match</span>
+    <sc-for list="{{ motms }}" as="m">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 0;border-bottom:1px solid #EDEFF2">
+        <div style="display:flex;flex-direction:column;min-width:0"><span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A626D">{{ m.title }}</span><span style="font-weight:700;font-size:16px">{{ m.name }} <span style="font-weight:500;color:#5A626D">· {{ m.team }}</span></span></div>
+        <span style="font-size:14px;color:#5A626D;align-self:center">{{ m.line }}</span>
+      </div>
+    </sc-for>
+    <sc-if value="{{ noMotm }}"><span style="color:#8A919B;font-size:14px">Awarded when each match is completed.</span></sc-if>
+  </div>
+
+  <div style="border-radius:14px;border:1px solid #D9DDE3;background:#F8F9FA;padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px;text-transform:uppercase">How points are calculated</span>
+    <span style="font-size:14px;color:#3D434B;line-height:1.6;text-wrap:pretty">Batting: 1 per run, +1 per four, +2 per six, +8 for 30+, +16 for 50+. Bowling: 20 per wicket (run outs excluded), +10 for 3+ wickets, +10 per maiden. Fielding: 8 per catch, 10 per stumping, 8 per run out. The scorer confirms Player of the Match after each game; the suggestion is the top points scorer.</span>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRules }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Rules and Info" style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px">
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <span style="display:flex;align-items:center;gap:10px;color:#8F5A00">{{ ic.cal }}<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;color:#16191E">Match days</span></span>
+      <div style="display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;background:#F5F6F8">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8F5A00">Match Day 1 · Quarter-Finals</span>
+        <span style="font-weight:700;font-size:16px">Saturday, 12 December 2026</span>
+        <span style="color:#5A626D;font-size:14px">2:00 PM – 10:00 PM</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:10px;background:#F5F6F8">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8F5A00">Match Day 2 · Semi-Finals, 3rd Place &amp; Final</span>
+        <span style="font-weight:700;font-size:16px">Saturday, 19 December 2026</span>
+        <span style="color:#5A626D;font-size:14px">2:00 PM – 10:00 PM</span>
+      </div>
+    </div>
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <span style="display:flex;align-items:center;gap:10px;color:#8F5A00">{{ ic.pin }}<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;color:#16191E">Venue</span></span>
+      <span style="font-weight:700;font-size:18px">Dubai Investments Park (DIP)</span>
+      <span style="color:#5A626D;font-size:15px">Dubai, United Arab Emirates</span>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Dubai+Investments+Park+Dubai" target="_blank" rel="noopener" style="align-self:flex-start;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:10px;background:#F2B33D;color:#16191E;font-weight:700;font-size:15px">{{ ic.ext }}Open in Google Maps</a>
+    </div>
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <span style="display:flex;align-items:center;gap:10px;color:#8F5A00">{{ ic.users }}<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;color:#16191E">Match format</span></span>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EDEFF2;font-size:15px"><span style="color:#5A626D">Overs</span><span style="font-weight:700">{{ maxOv }} per innings</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EDEFF2;font-size:15px"><span style="color:#5A626D">Playing XI</span><span style="font-weight:700">11 from a 13-player squad</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EDEFF2;font-size:15px"><span style="color:#5A626D">Teams</span><span style="font-weight:700">8 departments</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:15px"><span style="color:#5A626D">Format</span><span style="font-weight:700">Knockout</span></div>
+    </div>
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <span style="display:flex;align-items:center;gap:10px;color:#8F5A00">{{ ic.shirt }}<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;color:#16191E">Dress code</span></span>
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #EDEFF2;font-size:15px"><span style="font-weight:700">Sports shoes</span><span style="color:#8F5A00;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase">Mandatory</span></div>
+      <div style="padding:8px 0;border-bottom:1px solid #EDEFF2;font-size:15px;font-weight:700">Track pants / lowers</div>
+      <div style="padding:8px 0;font-size:15px;font-weight:700">Company T-shirt</div>
+    </div>
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <span style="display:flex;align-items:center;gap:10px;color:#8F5A00">{{ ic.bus }}<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;color:#16191E">Transport</span></span>
+      <span style="font-size:15px;line-height:1.5;color:#3D434B;text-wrap:pretty">Pickup points and departure times will be shared by your department coordinator before each match day. Please arrive at the ground by 1:30 PM.</span>
+    </div>
+  </div>
+  <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:14px">
+    <span style="display:flex;align-items:center;gap:10px;color:#8F5A00">{{ ic.shield }}<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;color:#16191E">Discipline &amp; ground rules</span></span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px">
+      <sc-for list="{{ rules }}" as="r" hint-placeholder-count="8">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:10px;background:#F5F6F8;border:1px solid #E3E6EA">
+          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;color:#8F5A00;width:24px">{{ r.n }}</span>
+          <span style="color:#5A626D">{{ r.icon }}</span>
+          <span style="font-size:15px;font-weight:600;line-height:1.3">{{ r.t }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isScorer }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Scorer Console" style="display:flex;flex-direction:column;gap:14px">
+  <sc-if value="{{ locked }}">
+    <div style="max-width:360px;width:100%;margin:8px auto;border-radius:16px;border:1px solid #D9DDE3;background:#FFFFFF;padding:26px;display:flex;flex-direction:column;align-items:center;gap:16px">
+      <span style="color:#8F5A00">{{ ic.lockBig }}</span>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase">Scorer Console</span>
+        <span style="color:#5A626D;font-size:14px;text-align:center;line-height:1.45">{{ pw.sub }}</span>
+      </div>
+      <form onSubmit="{{ pw.submit }}" style="display:flex;flex-direction:column;gap:12px;width:100%">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Scorer email
+          <input type="email" value="{{ pw.email }}" onChange="{{ pw.onEmail }}" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Password
+          <input type="{{ pw.type }}" value="{{ pw.a }}" onChange="{{ pw.onA }}" autoComplete="{{ pw.ac }}" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0">
+        </label>
+        <sc-if value="{{ pw.setup }}">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Confirm password
+            <input type="{{ pw.type }}" value="{{ pw.b }}" onChange="{{ pw.onB }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0">
+          </label>
+        </sc-if>
+        <label style="display:flex;align-items:center;gap:10px;font-size:14px;color:#3D434B;cursor:pointer;min-height:32px"><input type="checkbox" checked="{{ pw.show }}" onChange="{{ pw.onShow }}" style="width:20px;height:20px;accent-color:#16191E">Show password</label>
+        <sc-if value="{{ pw.hasErr }}"><span style="color:#B4232A;font-size:14px;font-weight:700">{{ pw.err }}</span></sc-if>
+        <button type="submit" disabled="{{ pw.busy }}" style="height:54px;border-radius:12px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:16px;cursor:pointer">{{ pw.cta }}</button>
+      </form>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ unlocked }}">
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+      <span style="display:flex;align-items:center;gap:10px;color:#8F5A00">{{ ic.key }}<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase;color:#16191E">Scorer Console</span><span style="display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:{{ syncBg }};color:{{ syncFg }}">{{ syncLabel }}</span></span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1;justify-content:flex-end;min-width:0">
+        <select value="{{ selVal }}" onChange="{{ onSel }}" style="flex:1;min-width:220px;max-width:460px;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:11px 12px;font-size:15px">
+          <option value="">Select a match…</option>
+          <sc-for list="{{ matchOptions }}" as="o"><option value="{{ o.value }}" disabled="{{ o.disabled }}">{{ o.label }}</option></sc-for>
+          <option value="__new">+ New custom match</option>
+        </select>
+        <button onClick="{{ lock }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.lock }}Lock</button>
+      </div>
+    </div>
+
+    <sc-if value="{{ modeNone }}">
+      <div style="border-radius:14px;border:1.5px dashed #C3C8CF;padding:28px;color:#5A626D;font-size:15px;text-align:center">Select a scheduled match above, or create a custom match.</div>
+    </sc-if>
+
+    <sc-if value="{{ modeNew }}">
+      <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:640px">
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:24px;text-transform:uppercase">New custom match</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">Team A
+            <select value="{{ customA }}" onChange="{{ onCustomA }}" style="background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:12px;font-size:15px;text-transform:none;letter-spacing:0">
+              <sc-for list="{{ teamOptions }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">Team B
+            <select value="{{ customB }}" onChange="{{ onCustomB }}" style="background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:12px;font-size:15px;text-transform:none;letter-spacing:0">
+              <sc-for list="{{ teamOptions }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+            </select>
+          </label>
+        </div>
+        <sc-if value="{{ sameTeams }}"><span style="color:#B4232A;font-size:14px">Pick two different teams.</span></sc-if>
+        <button onClick="{{ createCustom }}" style="align-self:flex-start;padding:14px 22px;border-radius:10px;border:none;background:#F2B33D;color:#16191E;font-weight:700;font-size:16px;cursor:pointer">Create match</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ modeSetup }}">
+      <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:20px;display:flex;flex-direction:column;gap:18px;max-width:720px">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">{{ setup.title }}</span>
+          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(24px,4vw,34px);text-transform:uppercase;line-height:1.05">{{ setup.aName }} <span style="color:#8A919B">vs</span> {{ setup.bName }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">Toss won by</span>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+            <sc-for list="{{ setup.toss }}" as="o">
+              <button onClick="{{ o.onClick }}" style="min-height:56px;padding:12px 16px;border-radius:12px;border:1.5px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-weight:700;font-size:16px;text-align:left;cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">Elected to</span>
+          <div style="display:flex;gap:10px">
+            <sc-for list="{{ setup.dec }}" as="o">
+              <button onClick="{{ o.onClick }}" style="flex:1;min-height:52px;border-radius:12px;border:1.5px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-weight:700;font-size:16px;cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ setup.ready }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+            <sc-for list="{{ setup.selects }}" as="s">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">{{ s.label }}
+                <select value="{{ s.value }}" onChange="{{ s.onChange }}" style="background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:12px;font-size:15px;text-transform:none;letter-spacing:0">
+                  <option value="">Select…</option>
+                  <sc-for list="{{ s.options }}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for>
+                </select>
+              </label>
+            </sc-for>
+          </div>
+        </sc-if>
+        <button onClick="{{ startMatch }}" disabled="{{ setup.cantStart }}" style="min-height:58px;border-radius:12px;border:none;background:{{ setup.startBg }};color:{{ setup.startFg }};font-family:'Barlow Condensed';font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer">Start match</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ modeLive }}">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;overflow:hidden">
+            <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8F5A00">{{ sm.title }} · {{ sm.innLabel }}</span>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap">
+                <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">{{ sm.bat.emoji }} {{ sm.bat.name }}</span>
+                <div style="display:flex;align-items:baseline;gap:10px">
+                  <span style="font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:.9;font-variant-numeric:tabular-nums">{{ sm.score }}</span>
+                  <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;color:#5A626D">{{ sm.overs }} / {{ maxOv }}</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{ sm.strip }}" as="c"><span style="padding:5px 9px;border-radius:6px;background:#F5F6F8;font-size:13px;color:#5A626D">{{ c.l }} <b style="color:#16191E">{{ c.v }}</b></span></sc-for>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D;margin-right:4px">{{ sm.overNo }}</span>
+                <sc-for list="{{ sm.thisOver }}" as="b"><span style="min-width:36px;height:36px;padding:0 6px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:16px;background:{{ b.bg }};color:{{ b.fg }};border:1.5px solid {{ b.bd }}">{{ b.t }}</span></sc-for>
+              </div>
+            </div>
+            <div style="background:#F2B33D;color:#16191E;padding:9px 16px;font-weight:700;font-size:14px">{{ sm.ticker }}</div>
+          </div>
+          <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ sm.crease }}" as="b">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ b.bg }}">
+                <span style="font-weight:700;font-size:16px;color:{{ b.fg }}">{{ b.name }}{{ b.star }}</span>
+                <span style="font-variant-numeric:tabular-nums;font-size:15px;font-weight:600">{{ b.r }} ({{ b.b }})</span>
+              </div>
+            </sc-for>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#F5F6F8">
+              <span style="font-weight:700;font-size:15px">{{ ic.ball }} {{ sm.bowler.name }}</span>
+              <span style="font-variant-numeric:tabular-nums;font-size:15px;font-weight:600">{{ sm.bowler.o }}-{{ sm.bowler.m }}-{{ sm.bowler.r }}-{{ sm.bowler.w }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <button onClick="{{ swapStrike }}" style="min-height:46px;border-radius:10px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">Swap strike</button>
+              <button onClick="{{ changeBowler }}" style="min-height:46px;border-radius:10px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">Change bowler</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ needPlayers }}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#FDF3DC;border:1px solid #E8C36E">
+              <span style="color:#8F5A00;font-weight:700;font-size:14px">{{ needText }}</span>
+              <button onClick="{{ openNeed }}" style="padding:10px 14px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Select now</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isResultPending }}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#FDF3DC;border:1px solid #E8C36E">
+              <span style="color:#8F5A00;font-weight:700;font-size:14px">Innings complete. Confirm the result.</span>
+              <button onClick="{{ openEnd }}" style="padding:10px 14px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Confirm result</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sm.freeHit }}">
+            <div style="display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:#D92D35;color:#FFFFFF">
+              <span style="display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed';font-weight:800;font-size:26px;letter-spacing:.06em;text-transform:uppercase">{{ ic.zap }}Free hit this ball</span>
+              <span style="font-size:14px;font-weight:600">Only a run out counts as a wicket. A wide or no-ball keeps the free hit for the next ball.</span>
+            </div>
+          </sc-if>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;opacity:{{ padOpacity }}">
+            <button onClick="{{ s0 }}" style="height:68px;border-radius:12px;border:1.5px solid #CBD0D7;background:#F5F6F8;color:#5A626D;font-family:'Barlow Condensed';font-weight:800;font-size:32px;cursor:pointer" style-active="transform:scale(0.96)">0</button>
+            <button onClick="{{ s1 }}" style="height:68px;border-radius:12px;border:1.5px solid #AEB4BD;background:#FFFFFF;color:#16191E;font-family:'Barlow Condensed';font-weight:800;font-size:32px;cursor:pointer" style-active="transform:scale(0.96)">1</button>
+            <button onClick="{{ s2 }}" style="height:68px;border-radius:12px;border:1.5px solid #AEB4BD;background:#FFFFFF;color:#16191E;font-family:'Barlow Condensed';font-weight:800;font-size:32px;cursor:pointer" style-active="transform:scale(0.96)">2</button>
+            <button onClick="{{ s3 }}" style="height:68px;border-radius:12px;border:1.5px solid #AEB4BD;background:#FFFFFF;color:#16191E;font-family:'Barlow Condensed';font-weight:800;font-size:32px;cursor:pointer" style-active="transform:scale(0.96)">3</button>
+            <button onClick="{{ s4 }}" style="height:68px;border-radius:12px;border:none;background:#2563EB;color:#FFFFFF;font-family:'Barlow Condensed';font-weight:800;font-size:32px;cursor:pointer" style-active="transform:scale(0.96)">4</button>
+            <button onClick="{{ s6 }}" style="height:68px;border-radius:12px;border:none;background:#15803D;color:#FFFFFF;font-family:'Barlow Condensed';font-weight:800;font-size:32px;cursor:pointer" style-active="transform:scale(0.96)">6</button>
+            <button onClick="{{ oW }}" style="grid-column:span 2;height:68px;border-radius:12px;border:none;background:#D92D35;color:#FFFFFF;font-family:'Barlow Condensed';font-weight:800;font-size:28px;text-transform:uppercase;cursor:pointer" style-active="transform:scale(0.98)">Wicket</button>
+            <button onClick="{{ oWd }}" style="height:58px;border-radius:12px;border:1.5px solid #E8C36E;background:#FDF3DC;color:#8F5A00;font-family:'Barlow Condensed';font-weight:700;font-size:21px;cursor:pointer" style-active="transform:scale(0.96)">Wide</button>
+            <button onClick="{{ oNb }}" style="height:58px;border-radius:12px;border:1.5px solid #E8C36E;background:#FDF3DC;color:#8F5A00;font-family:'Barlow Condensed';font-weight:700;font-size:21px;cursor:pointer" style-active="transform:scale(0.96)">No-ball</button>
+            <button onClick="{{ oB }}" style="height:58px;border-radius:12px;border:1.5px solid #E8C36E;background:#FDF3DC;color:#8F5A00;font-family:'Barlow Condensed';font-weight:700;font-size:21px;cursor:pointer" style-active="transform:scale(0.96)">Bye</button>
+            <button onClick="{{ oLb }}" style="height:58px;border-radius:12px;border:1.5px solid #E8C36E;background:#FDF3DC;color:#8F5A00;font-family:'Barlow Condensed';font-weight:700;font-size:21px;cursor:pointer" style-active="transform:scale(0.96)">Leg-bye</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <button onClick="{{ undo }}" disabled="{{ cantUndo }}" style="height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid #16191E;background:#FFFFFF;color:#16191E;font-weight:700;font-size:16px;cursor:pointer;opacity:{{ undoOp }}">{{ ic.undo }}Undo (back)</button>
+            <button onClick="{{ redo }}" disabled="{{ cantRedo }}" style="height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1.5px solid #16191E;background:#FFFFFF;color:#16191E;font-weight:700;font-size:16px;cursor:pointer;opacity:{{ redoOp }}">Redo (forward){{ ic.redo }}</button>
+          </div>
+          <button onClick="{{ openEnd }}" style="height:54px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:16px;cursor:pointer">{{ ic.trophy }}End match &amp; declare winner</button>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <button onClick="{{ restartMatch }}" style="height:46px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.rotate }}Restart match</button>
+            <button onClick="{{ abandonMatch }}" style="height:46px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:14px;cursor:pointer">{{ ic.ban }}Abandon match</button>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ modeDone }}">
+      <div style="border-radius:14px;border:1.5px solid #E8B04A;background:#FFFFFF;padding:22px;display:flex;flex-direction:column;gap:14px;max-width:720px">
+        <span style="color:#9A5F00">{{ ic.trophyBig }}</span>
+        <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">{{ done.title }} · {{ done.state }}</span>
+        <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(26px,4vw,36px);text-transform:uppercase;line-height:1.05">{{ done.result }}</span>
+        <sc-for list="{{ done.lines }}" as="l">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EDEFF2;font-size:16px"><span style="font-weight:700">{{ l.name }}</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">{{ l.score }}</span></div>
+        </sc-for>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">Player of the Match
+          <select value="{{ done.motm }}" onChange="{{ onMotm }}" style="background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:12px;font-size:15px;text-transform:none;letter-spacing:0">
+            <option value="">Not selected</option>
+            <sc-for list="{{ done.cands }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+          </select>
+        </label>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button onClick="{{ reopen }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:1.5px solid #16191E;background:#FFFFFF;color:#16191E;font-weight:700;font-size:15px;cursor:pointer">{{ ic.rotate }}Reopen match</button>
+          <button onClick="{{ restartMatch }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:15px;cursor:pointer">{{ ic.rotate }}Restart from scratch</button>
+          <button onClick="{{ viewOnBoard }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:none;background:#F2B33D;color:#16191E;font-weight:700;font-size:15px;cursor:pointer">{{ ic.eye }}View on scoreboard</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasMatchRec }}">
+      <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;overflow:hidden">
+        <button onClick="{{ toggleFixPanel }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border:none;background:#FFFFFF;color:#16191E;cursor:pointer;text-align:left">
+          <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase">Fix mistakes</span><span style="font-size:13px;color:#5A626D">Wrong batting team, wrong player, wrong ball</span></span>
+          {{ fixIcon }}
+        </button>
+        <sc-if value="{{ fixOpen }}">
+          <div style="padding:4px 16px 18px;display:flex;flex-direction:column;gap:20px;border-top:1px solid #E3E6EA">
+            <sc-if value="{{ fx.hasCrease }}">
+              <div style="display:flex;flex-direction:column;gap:8px;padding-top:12px">
+                <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">1 · Players on the field now</span>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+                  <sc-for list="{{ fx.crease }}" as="s">
+                    <label style="display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">{{ s.label }}
+                      <select value="{{ s.value }}" onChange="{{ s.onChange }}" style="background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:11px;font-size:15px;text-transform:none;letter-spacing:0">
+                        <option value="">—</option>
+                        <sc-for list="{{ s.options }}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for>
+                      </select>
+                    </label>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">2 · Toss &amp; batting order</span>
+              <span style="font-size:13px;color:#5A626D;line-height:1.5">If the wrong team was set to bat, correct the toss here. Runs, wickets and overs stay; the batting and bowling sides swap. Then fix player names in step 3.</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ fx.toss }}" as="o"><button onClick="{{ o.onClick }}" style="min-height:46px;padding:10px 14px;border-radius:10px;border:1.5px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-weight:700;font-size:14px;cursor:pointer">{{ o.label }}</button></sc-for>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ fx.dec }}" as="o"><button onClick="{{ o.onClick }}" style="min-height:46px;padding:10px 14px;border-radius:10px;border:1.5px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};font-weight:700;font-size:14px;cursor:pointer">{{ o.label }}</button></sc-for>
+                <button onClick="{{ applyToss }}" style="min-height:46px;padding:10px 16px;border-radius:10px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Apply correction</button>
+              </div>
+              <span style="font-size:13px;font-weight:600;color:#16191E">{{ fx.tossNow }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">3 · Player names in this match</span>
+              <span style="font-size:13px;color:#5A626D;line-height:1.5">Changing a name replaces it on every ball in that innings. Names marked “not in squad” belong to the other team.</span>
+              <sc-for list="{{ fx.rename }}" as="sec">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:13px;font-weight:700">{{ sec.title }}</span>
+                  <sc-for list="{{ sec.rows }}" as="r">
+                    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center">
+                      <span style="font-size:14px;font-weight:600">{{ r.name }} <span style="color:#B4232A;font-size:12px;font-weight:700">{{ r.flag }}</span></span>
+                      <select value="{{ r.name }}" onChange="{{ r.onChange }}" style="background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:8px;padding:9px;font-size:14px">
+                        <sc-for list="{{ r.options }}" as="o"><option value="{{ o }}">{{ o }}</option></sc-for>
+                      </select>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+              <sc-if value="{{ fx.noRename }}"><span style="font-size:13px;color:#8A919B">No players recorded yet.</span></sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">4 · Ball log</span>
+              <span style="font-size:13px;color:#5A626D;line-height:1.5">Tap a ball to delete it. To change a ball, delete it and use Undo or re-enter from the latest ball.</span>
+              <sc-for list="{{ fx.logs }}" as="lg">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:13px;font-weight:700">{{ lg.title }}</span>
+                  <sc-for list="{{ lg.overs }}" as="o">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #EDEFF2">
+                      <span style="width:120px;font-size:12px;color:#5A626D;font-weight:600">{{ o.label }}</span>
+                      <sc-for list="{{ o.balls }}" as="b"><button onClick="{{ b.onClick }}" style="min-width:34px;height:34px;padding:0 6px;border-radius:17px;font-family:'Barlow Condensed';font-weight:700;font-size:15px;cursor:pointer;background:{{ b.bg }};color:{{ b.fg }};border:1.5px solid {{ b.bd }}">{{ b.t }}</button></sc-for>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed';font-weight:700;font-size:20px;text-transform:uppercase">{{ ic.share }}Live link for everyone</span>
+        <span style="padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:{{ syncBg }};color:{{ syncFg }}">{{ syncLabel }}</span>
+      </div>
+      <span style="font-size:14px;color:#3D434B;line-height:1.5;text-wrap:pretty">{{ pubText }}</span>
+      <sc-if value="{{ canPublishNow }}"><button onClick="{{ publishNow }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Send now</button></sc-if>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5A626D">Viewer link (send to everyone)</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <span style="flex:1;min-width:220px;padding:12px;border-radius:8px;background:#F5F6F8;border:1px solid #E3E6EA;font-size:14px;word-break:break-all">{{ shareUrl }}</span>
+          <button onClick="{{ copyShare }}" style="padding:12px 16px;border-radius:8px;border:none;background:#F2B33D;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ copyLabel }}</button>
+        </div>
+        <span style="font-size:13px;color:#5A626D;line-height:1.5">Scorer link for your own phone or laptop: {{ scorerUrl }}</span>
+      </div>
+      <div style="border-top:1px solid #EDEFF2;padding-top:12px;display:flex;flex-direction:column;gap:10px">
+        <button onClick="{{ cp.toggle }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.key }}{{ cp.label }}</button>
+        <sc-if value="{{ cp.open }}">
+          <form onSubmit="{{ cp.submit }}" style="display:flex;flex-direction:column;gap:10px;max-width:420px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Current password<input type="password" value="{{ cp.a }}" onChange="{{ cp.onA }}" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">New password<input type="password" value="{{ cp.b }}" onChange="{{ cp.onB }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Confirm new password<input type="password" value="{{ cp.c }}" onChange="{{ cp.onC }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+            <sc-if value="{{ cp.hasMsg }}"><span style="font-size:14px;font-weight:700;color:{{ cp.msgFg }}">{{ cp.msg }}</span></sc-if>
+            <button type="submit" disabled="{{ cp.busy }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Save new password</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ cp.hasDone }}"><span style="font-size:14px;font-weight:700;color:#15803D">{{ cp.done }}</span></sc-if>
+      </div>
+      <button onClick="{{ resetAll }}" style="align-self:flex-start;padding:10px 14px;border-radius:8px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:13px;cursor:pointer">Reset all tournament data</button>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+</main>
+
+<footer style="border-top:1px solid #D9DDE3;background:#FFFFFF">
+  <div style="max-width:1200px;margin:0 auto;padding:24px clamp(12px,3vw,28px);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center">
+    <span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:38px;color:#9A5F00;line-height:1">be ambitious</span>
+    <span style="color:#5A626D;font-size:13px">Wonder Bakery Cricket Tournament 2026 · Dubai Investments Park, Dubai</span>
+  </div>
+</footer>
+
+<sc-if value="{{ hasModal }}">
+  <div style="position:fixed;inset:0;z-index:50;background:rgba(22,25,30,0.55);display:flex;align-items:center;justify-content:center;padding:12px">
+    <div style="width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#FFFFFF;border:1px solid #D9DDE3;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px;text-transform:uppercase">{{ M.title }}</span>
+          <span style="color:#5A626D;font-size:14px;line-height:1.45;text-wrap:pretty">{{ M.sub }}</span>
+        </div>
+        <button onClick="{{ closeModal }}" style="width:42px;height:42px;flex-shrink:0;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;display:flex;align-items:center;justify-content:center;cursor:pointer">{{ ic.x }}</button>
+      </div>
+      <sc-for list="{{ M.groups }}" as="g">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">{{ g.title }}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ g.chips }}" as="c">
+              <button onClick="{{ c.onClick }}" style="min-height:48px;padding:10px 14px;border-radius:10px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:15px;cursor:{{ c.cursor }}">{{ c.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ M.showCta }}">
+        <button onClick="{{ M.onConfirm }}" disabled="{{ M.cant }}" style="min-height:56px;border-radius:12px;border:none;background:{{ M.ctaBg }};color:{{ M.ctaFg }};font-weight:700;font-size:17px;cursor:pointer">{{ M.cta }}</button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ hasAsk }}">
+  <div style="position:fixed;inset:0;z-index:60;background:rgba(22,25,30,0.55);display:flex;align-items:center;justify-content:center;padding:12px">
+    <div role="dialog" aria-modal="true" style="width:100%;max-width:420px;background:#FFFFFF;border:1px solid #D9DDE3;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-size:17px;font-weight:600;line-height:1.45;text-wrap:pretty">{{ askText }}</span>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end">
+        <button onClick="{{ askNo }}" style="min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:15px;cursor:pointer">Cancel</button>
+        <button onClick="{{ askGo }}" style="min-height:48px;padding:10px 16px;border-radius:10px;border:none;background:#B4232A;color:#FFFFFF;font-weight:700;font-size:15px;cursor:pointer">{{ askYes }}</button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;oversPerInnings&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:10,&quot;min&quot;:1,&quot;max&quot;:20,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Match&quot;}}">
+const K='wbct26_v2';
+const GOLD='#F2B33D',AMB='#8F5A00',TXT='#16191E',MUT='#5A626D';
+const TEAMS=[
+{id:'PL',name:'Packing Lions',emoji:'🦁',dept:'Packing'},
+{id:'BSK',name:'Bread Super Kings',emoji:'👑',dept:'Bread'},
+{id:'PP',name:'Pastry Panthers',emoji:'🐆',dept:'Pastry'},
+{id:'KFC',name:'Kitchen Fire Chen',emoji:'🔥',dept:'Kitchen'},
+{id:'QKR',name:'Quality Knight Riders',emoji:'⚔️',dept:'Quality'},
+{id:'WT',name:'Wonder Tigers',emoji:'🐯',dept:'Wonder'},
+{id:'VR',name:'Viennoiseries Raptors',emoji:'🦖',dept:'Viennoiserie'},
+{id:'LL',name:'Logistics Legends',emoji:'🚚',dept:'Logistics'}];
+const SQ={
+PP:['Jamshed','Parvez','Ishwor','Razique','Imran','Jahir','Mukhtar','Irfan','Akhil','Arjun','Raees','Ammar','Sameer'],
+BSK:['Samdani','Vinod','Athul','Noman','Sakib Ahmed','Bhuwan','Manish','Nabil','Nihal','Yomantha','Ibrahim','Arish','Nafih'],
+VR:['Sweet Pandey','Khalid','Arvind','Zaheer','Manoj','Murlidhar','Sundram K','Junaid','Ramchandra','Brijesh','Keshav','Hassan','Akshay'],
+KFC:['Prakash','Aksah','Naveen','Ajab','Sanjaya','Ram Kumar','Selmanul','Subodh','Arun','Yamith','Pranish','Noufal','Satendra'],
+QKR:['Nikhil','Naseem','Abid','Ikhlaq','Shaheer','Krishna','Jignesh','Lovely','Adnan','Faizan','Adil','Farhan','Ajahruddin'],
+PL:['Regzan','Zaryab','Arif','Ravi','Narendra','Samad','Azad','Hakkali','Prakash','Shah Ehsan','Aqil','Gurpreet','Chirayu'],
+LL:['Usman','Laiq','Akashdeep','Amshid','Shahroz','Pawan','Saleh','Naveen','Aman','Wasiq','Jahid','Azhar','Yousuf'],
+WT:['Prasad','Agha Adil','Ahsan','Deep','Bilal','Amrit','Shadab','Arun','Akshay','Ali Raza','Rameez','Alan','Ameer']};
+const FIX=[
+{id:'QF1',short:'QF1',title:'Quarter-Final · Match 1',day:1,a:{team:'PL'},b:{team:'BSK'}},
+{id:'QF2',short:'QF2',title:'Quarter-Final · Match 2',day:1,a:{team:'PP'},b:{team:'KFC'}},
+{id:'QF3',short:'QF3',title:'Quarter-Final · Match 3',day:1,a:{team:'QKR'},b:{team:'WT'}},
+{id:'QF4',short:'QF4',title:'Quarter-Final · Match 4',day:1,a:{team:'VR'},b:{team:'LL'}},
+{id:'SF1',short:'SF1',title:'Semi-Final 1',day:2,a:{w:'QF1'},b:{w:'QF2'}},
+{id:'SF2',short:'SF2',title:'Semi-Final 2',day:2,a:{w:'QF3'},b:{w:'QF4'}},
+{id:'TP',short:'3RD',title:'Third-Place Playoff',day:2,a:{l:'SF1'},b:{l:'SF2'}},
+{id:'F',short:'FINAL',title:'Grand Final',day:2,a:{w:'SF1'},b:{w:'SF2'}}];
+const WHEN={1:'Saturday, 12 December 2026 · 2:00 PM',2:'Saturday, 19 December 2026 · 2:00 PM'};
+const BC={w:['#D92D35','#FFFFFF','#D92D35'],'4':['#2563EB','#FFFFFF','#2563EB'],'6':['#15803D','#FFFFFF','#15803D'],x:['#FDF3DC',AMB,'#E8C36E'],'0':['#EEF0F3',MUT,'#D9DDE3'],r:['#FFFFFF',TXT,'#AEB4BD']};
+const ICONS={pin:'MapPin',target:'Target',clock:'Clock',cal:'CalendarDays',ext:'ExternalLink',users:'Users',shirt:'Shirt',bus:'Bus',shield:'ShieldCheck',flag:'Flag',trophy:'Trophy',key:'KeyRound',lock:'Lock',undo:'Undo2',x:'X',rotate:'RotateCcw',eye:'Eye',down:'ChevronDown',up:'ChevronUp',award:'Award',share:'Share2',ball:'CircleDot',redo:'Redo2',ban:'Ban',zap:'Zap'};
+const RULES=[['No alcohol at the venue','WineOff'],['No smoking at the ground','CigaretteOff'],['No abusive language or sledging','MessageCircleOff'],['Respect the umpires; their decision is final','Gavel'],['Report 30 minutes before your match','Timer'],['Sports shoes on the field at all times','Footprints'],['Keep the ground clean; use the bins','Trash2'],['Play fair and shake hands after every match','Handshake']];
+const WTYPES=['Bowled','Caught','LBW','Stumped','Run Out','Hit Wicket'];
+
+function mkIcon(name,size){
+  const L=window.lucide,node=L&&L.icons&&L.icons[name];
+  if(!node) return React.createElement('span',{style:{display:'inline-block',width:size,height:size,flexShrink:0}});
+  const kids=node[0]==='svg'?(node[2]||[]):node;
+  return React.createElement('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round',style:{display:'inline-block',verticalAlign:'middle',flexShrink:0}},kids.map((c,i)=>React.createElement(c[0],Object.assign({},c[1],{key:i}))));
+}
+function ovs(l){return Math.floor(l/6)+'.'+(l%6);}
+function T(id){return TEAMS.find(t=>t.id===id)||{id:'?',name:'TBD',emoji:'·',dept:''};}
+function fixOf(id){return FIX.find(f=>f.id===id);}
+function title(m){const f=fixOf(m.id);return f?f.title:(m.label||'Custom Match');}
+function pl(n,w){return n+' '+w+(n===1?'':'s');}
+function fT(ts){return ts?new Date(ts).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Dubai'}):'';}
+function fD(ts){return new Date(ts).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Dubai'});}
+function lab(b){
+  if(b.w) return {t:b.r?'W+'+b.r:'W',k:'w'};
+  if(b.t==='wd') return {t:b.x>1?'Wd+'+(b.x-1):'Wd',k:'x'};
+  if(b.t==='nb') return {t:b.r?'Nb+'+b.r:'Nb',k:'x'};
+  if(b.t==='b') return {t:b.x+'B',k:'x'};
+  if(b.t==='lb') return {t:b.x+'Lb',k:'x'};
+  return {t:String(b.r),k:b.r===4?'4':b.r===6?'6':b.r===0?'0':'r'};
+}
+function how(b){
+  const bw=b.bw||'bowler';
+  switch(b.w){
+    case 'Bowled':return 'b '+bw;
+    case 'Caught':return b.fld?(b.fld===b.bw?'c & b '+bw:'c '+b.fld+' b '+bw):'c ? b '+bw;
+    case 'LBW':return 'lbw b '+bw;
+    case 'Stumped':return 'st '+(b.fld||'?')+' b '+bw;
+    case 'Hit Wicket':return 'hit wicket b '+bw;
+    case 'Run Out':return 'run out'+(b.fld?' ('+b.fld+')':'');
+  }
+  return 'out';
+}
+function stats(inn){
+  const o={runs:0,w:0,legal:0,ex:{wd:0,nb:0,b:0,lb:0},f4:0,s6:0,fow:[],overs:[],pR:0,pB:0,batters:[],bowlers:[]};
+  const bat={},bw={},fld={};
+  const B=n=>{if(!n) return null;if(!bat[n]){bat[n]={name:n,r:0,b:0,f4:0,s6:0,out:false,how:'not out'};o.batters.push(bat[n]);}return bat[n];};
+  ((inn&&inn.order)||[]).forEach(B);
+  ((inn&&inn.balls)||[]).forEach(b=>{
+    const oi=Math.floor(o.legal/6);
+    if(!o.overs[oi]) o.overs[oi]={n:oi+1,runs:0,wk:0,legal:0,bruns:0,balls:[],bowler:b.bw,idx:[]};
+    const ov=o.overs[oi],tot=b.r+b.x,legal=b.t!=='wd'&&b.t!=='nb';
+    o.runs+=tot;ov.runs+=tot;o.pR+=tot;
+    if(o.ex[b.t]!==undefined) o.ex[b.t]+=b.x;
+    const bt=B(b.bat);
+    if(bt&&b.t!=='wd') bt.b++;
+    if(b.t==='n'||b.t==='nb'){if(bt) bt.r+=b.r;if(b.r===4){o.f4++;if(bt) bt.f4++;}if(b.r===6){o.s6++;if(bt) bt.s6++;}}
+    const nm=b.bw||'Bowler';
+    if(!bw[nm]){bw[nm]={name:nm,balls:0,runs:0,w:0,m:0};o.bowlers.push(bw[nm]);}
+    const c=b.r+((b.t==='wd'||b.t==='nb')?b.x:0);bw[nm].runs+=c;ov.bruns+=c;
+    if(legal){o.legal++;ov.legal++;bw[nm].balls++;o.pB++;}
+    if(b.w){
+      o.w++;ov.wk++;if(b.w!=='Run Out') bw[nm].w++;
+      const ob=B(b.out||b.bat);if(ob){ob.out=true;ob.how=how(b);}
+      if(b.fld){if(!fld[b.fld]) fld[b.fld]={name:b.fld,c:0,st:0,ro:0};const f=fld[b.fld];if(b.w==='Caught') f.c++;else if(b.w==='Stumped') f.st++;else if(b.w==='Run Out') f.ro++;}
+      o.fow.push({n:o.w,score:o.runs,over:ovs(o.legal),who:ob?ob.name:''});o.pR=0;o.pB=0;
+    }
+    ov.balls.push(lab(b));
+    if(legal&&ov.legal===6&&ov.bruns===0) bw[nm].m++;
+  });
+  o.fielders=Object.values(fld);
+  o.oversTxt=ovs(o.legal);o.crr=o.legal?(o.runs*6/o.legal).toFixed(2):'0.00';o.exT=o.ex.wd+o.ex.nb+o.ex.b+o.ex.lb;
+  return o;
+}
+function fmtB(b,cur){const c=b.name===cur;return {name:b.name,star:c?' *':'',o:ovs(b.balls),m:b.m,r:b.runs,w:b.w,econ:b.balls?(b.runs*6/b.balls).toFixed(2):'0.00',fg:c?AMB:TXT};}
+function pts(p){return p.r+p.f4+2*p.s6+(p.r>=50?16:p.r>=30?8:0)+20*p.w+(p.w>=3?10:0)+10*p.m+8*p.c+10*p.st+8*p.ro;}
+function played(m,i){return i===0||m.cur===1||m.status==='done'||m.status==='result';}
+function matchPlayers(m){
+  const P={};
+  const g=(team,name)=>{const k=team+'|'+name;if(!P[k]) P[k]={key:k,team,name,r:0,b:0,f4:0,s6:0,w:0,balls:0,rc:0,m:0,c:0,st:0,ro:0};return P[k];};
+  (m.inns||[]).forEach((inn,i)=>{
+    if(!played(m,i)) return;const s=stats(inn);
+    s.batters.forEach(b=>{const p=g(inn.bat,b.name);p.r+=b.r;p.b+=b.b;p.f4+=b.f4;p.s6+=b.s6;});
+    s.bowlers.forEach(b=>{const p=g(inn.bowl,b.name);p.w+=b.w;p.balls+=b.balls;p.rc+=b.runs;p.m+=b.m;});
+    s.fielders.forEach(f=>{const p=g(inn.bowl,f.name);p.c+=f.c;p.st+=f.st;p.ro+=f.ro;});
+  });
+  Object.values(P).forEach(p=>p.pts=pts(p));
+  return P;
+}
+function pline(p){const a=[];if(p.b||p.r) a.push(p.r+' ('+p.b+')');if(p.balls) a.push(p.w+'/'+p.rc+' in '+ovs(p.balls));if(p.c) a.push(pl(p.c,'catch').replace('catchs','catches'));return a.join(' · ')||'—';}
+function resolveSide(d,src){
+  if(src.team) return src.team;
+  const m=d.matches[src.w||src.l];
+  if(!m||m.status!=='done'||!m.winner) return null;
+  return src.w?m.winner:(m.winner===m.teamA?m.teamB:m.teamA);
+}
+function fixTeams(d,id){
+  const r=d.matches[id];if(r&&r.teamA) return [r.teamA,r.teamB];
+  const f=fixOf(id);if(!f) return [null,null];
+  return [resolveSide(d,f.a),resolveSide(d,f.b)];
+}
+function srcLabel(src){return src.team?'':(src.w?'Winner ':'Loser ')+fixOf(src.w||src.l).short;}
+function result(m,MB){
+  const s0=stats(m.inns[0]),s1=stats(m.inns[1]),A=m.inns[0].bat,B=m.inns[1].bat;
+  if(s1.runs>s0.runs){const bl=MB-s1.legal;return {winner:B,text:T(B).name+' won by '+pl(10-s1.w,'wicket')+(bl>0?' ('+pl(bl,'ball')+' left)':'')};}
+  if(s0.runs>s1.runs) return {winner:A,text:T(A).name+' won by '+pl(s0.runs-s1.runs,'run')};
+  return {winner:null,text:'Match tied'};
+}
+function norm(d){
+  d=d&&typeof d==='object'?d:{};d.matches=d.matches||{};d.customs=d.customs||[];d.rev=d.rev||0;
+  Object.values(d.matches).forEach(m=>{if(m.inns){m.inns=[0,1].map(i=>{const x=m.inns[i]||{};x.balls=x.balls||[];x.order=x.order||[];x.st=x.st||'';x.ns=x.ns||'';x.bowler=x.bowler||'';return x;});m.cur=m.cur||0;}});
+  return d;
+}
+const CFG=Object.assign({db:'',apiKey:'',email:''},window.WB_CONFIG||{});
+CFG.db=String(CFG.db||'').trim().replace(/\/+$/,'');
+function load(){let l=null;try{l=JSON.parse(localStorage.getItem(K));}catch(e){}return norm(l&&l.matches?l:{});}
+function fhNext(inn){let f=false;((inn&&inn.balls)||[]).forEach(b=>{if(b.t==='nb') f=b.nbFh!==false;else if(b.t!=='wd') f=false;});return f;}
+function hex(a){return Array.from(a).map(x=>x.toString(16).padStart(2,'0')).join('');}
+function rndHex(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return hex(a);}
+function sha256(m){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const l=m.length,nb=((l+9+63)>>6)<<6,b=new Uint8Array(nb);b.set(m);b[l]=0x80;const bits=l*8;b[nb-4]=bits>>>24;b[nb-3]=bits>>>16;b[nb-2]=bits>>>8;b[nb-1]=bits;
+  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],w=new Array(64),r=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let o=0;o<nb;o+=64){
+    for(let i=0;i<16;i++) w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+    for(let i=16;i<64;i++){const a=w[i-15],c=w[i-2];w[i]=(w[i-16]+(r(a,7)^r(a,18)^(a>>>3))+w[i-7]+(r(c,17)^r(c,19)^(c>>>10)))|0;}
+    let [A,B,C,D,E,F,G,Hh]=H;
+    for(let i=0;i<64;i++){const t1=(Hh+(r(E,6)^r(E,11)^r(E,25))+((E&F)^(~E&G))+K[i]+w[i])|0,t2=((r(A,2)^r(A,13)^r(A,22))+((A&B)^(A&C)^(B&C)))|0;Hh=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0;}
+    H[0]=(H[0]+A)|0;H[1]=(H[1]+B)|0;H[2]=(H[2]+C)|0;H[3]=(H[3]+D)|0;H[4]=(H[4]+E)|0;H[5]=(H[5]+F)|0;H[6]=(H[6]+G)|0;H[7]=(H[7]+Hh)|0;
+  }
+  const out=new Uint8Array(32);H.forEach((h,i)=>{out[4*i]=h>>>24;out[4*i+1]=h>>>16;out[4*i+2]=h>>>8;out[4*i+3]=h;});return out;
+}
+function pbkdf2js(pw,salt,it){
+  let k=pw;if(k.length>64) k=sha256(k);const kp=new Uint8Array(64);kp.set(k);
+  const ip=kp.map(x=>x^0x36),op=kp.map(x=>x^0x5c);
+  const hmac=msg=>{const a=new Uint8Array(64+msg.length);a.set(ip);a.set(msg,64);const ih=sha256(a),b2=new Uint8Array(96);b2.set(op);b2.set(ih,64);return sha256(b2);};
+  const s1=new Uint8Array(salt.length+4);s1.set(salt);s1[salt.length+3]=1;
+  let u=hmac(s1);const t=u.slice();
+  for(let i=1;i<it;i++){u=hmac(u);for(let j=0;j<32;j++) t[j]^=u[j];}
+  return t;
+}
+async function pwHash(pw,salt,it){
+  const enc=new TextEncoder();
+  if(!(window.crypto&&crypto.subtle)) return hex(pbkdf2js(enc.encode(pw),enc.encode(salt),it));
+  const key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:it},key,256);
+  return hex(new Uint8Array(bits));
+}
+window.__wbHash=pwHash;
+function sessGet(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+function sessSet(k,v){try{if(v==null) sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function getTok(){try{return JSON.parse(localStorage.getItem('wbct26_tok')||'null');}catch(e){return null;}}
+function setTok(t){try{if(t) localStorage.setItem('wbct26_tok',JSON.stringify(t));else localStorage.removeItem('wbct26_tok');}catch(e){}}
+function takeUi(){try{const u=JSON.parse(sessGet('wbct26_ui')||'null');sessSet('wbct26_ui',null);return u&&Date.now()-u.at<60000?u:null;}catch(e){return null;}}
+
+class Component extends DCLogic {
+  ui=takeUi()||{};
+  state=(()=>{const d=load(),u=this.ui;return {data:d,tab:lsGet('wbct26_tab')||'live',unlocked:!!getTok(),email:(getTok()||{}).email||CFG.email||'',copied:false,pwA:'',pwB:'',pwShow:false,pwErr:'',pwBusy:false,
+    selId:u.selId??null,viewId:u.viewId??null,showFull:!!u.showFull,modal:null,pick:{},wk:{},su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''},customA:'PL',customB:'BSK',manual:false,fixOpen:!!u.fixOpen,fixToss:null,fixDec:null,
+    pub:CFG.db?'connecting':'off',dirty:false,canEdit:false,forceScorer:location.hash==='#scorer'||!!getTok(),ask:null,
+    cp:{open:false,a:'',b:'',c:'',msg:'',bad:false,busy:false,done:''},icons:!!window.lucide,redo:{}};})();
+  componentDidMount(){
+    this.onStorage=e=>{if(e.key===K) this.setState({data:load()});};
+    window.addEventListener('storage',this.onStorage);
+    this.saveUi=()=>{const S=this.state;sessSet('wbct26_ui',JSON.stringify({at:Date.now(),y:window.scrollY,selId:S.selId,viewId:S.viewId,showFull:S.showFull,fixOpen:S.fixOpen}));};
+    window.addEventListener('pagehide',this.saveUi);window.addEventListener('beforeunload',this.saveUi);
+    if(this.ui.y){const y=this.ui.y;[60,400,1200].forEach(t=>setTimeout(()=>window.scrollTo(0,y),t));}
+    if(!window.lucide){this.iv=setInterval(()=>{if(window.lucide){clearInterval(this.iv);this.setState({icons:true});}},200);}
+    this.onHash=()=>{if(location.hash==='#scorer') this.setState({forceScorer:true,tab:'scorer'});};
+    window.addEventListener('hashchange',this.onHash);
+    if(location.hash==='#scorer') this.setState({tab:'scorer'});
+    this.onOnline=()=>{if(this.state.dirty) this.schedulePublish(200);this.listen();};
+    window.addEventListener('online',this.onOnline);
+    this.listen();
+  }
+  componentWillUnmount(){window.removeEventListener('storage',this.onStorage);window.removeEventListener('pagehide',this.saveUi);window.removeEventListener('beforeunload',this.saveUi);clearInterval(this.iv);clearTimeout(this.pt);clearInterval(this.poll);window.removeEventListener('online',this.onOnline);window.removeEventListener('hashchange',this.onHash);}
+  url(q){return CFG.db+'/wbct26.json'+(q||'');}
+  listen(){
+    if(!CFG.db) return;
+    clearInterval(this.poll);
+    const tick=()=>{
+      if(document.hidden) return;
+      fetch(CFG.db+'/wbct26rev.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw 0;return r.json();}).then(rv=>{
+        if(!this.state.dirty&&this.state.pub!=='saving') this.setState({pub:'live'});
+        if((rv||0)>(this.state.data.rev||0)) this.pull();
+      }).catch(()=>{if(!this.state.dirty) this.setState({pub:'error'});});
+    };
+    this.tick=tick;tick();this.poll=setInterval(tick,4000);
+    if(!this.onVis){this.onVis=()=>{if(!document.hidden) tick();};document.addEventListener('visibilitychange',this.onVis);}
+  }
+  pull(){if(!CFG.db) return;fetch(this.url(),{cache:'no-store'}).then(r=>r.json()).then(x=>this.take(x)).catch(()=>{});}
+  take(rem){
+    if(!this.state.dirty&&this.state.pub!=='saving') this.setState({pub:'live'});
+    if(!rem||typeof rem!=='object'||(rem.rev||0)<=(this.state.data.rev||0)) return;
+    const d=norm(rem);lsSet(K,JSON.stringify(d));this.setState({data:d});
+  }
+  async token(){
+    let t=getTok();if(!t) return null;
+    if(Date.now()<t.exp-60000) return t.id;
+    const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(CFG.apiKey),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(t.rt)});
+    const j=await r.json();
+    if(!r.ok){if(r.status===400){setTok(null);this.setState({unlocked:false});}throw new Error('token');}
+    t={id:j.id_token,rt:j.refresh_token,exp:Date.now()+Number(j.expires_in||3600)*1000,email:t.email};setTok(t);return t.id;
+  }
+  schedulePublish(ms){clearTimeout(this.pt);this.setState({dirty:true,pub:'pending'});this.pt=setTimeout(()=>this.doPublish(),ms??400);}
+  async doPublish(){
+    clearTimeout(this.pt);
+    if(!CFG.db){this.setState({pub:'off'});return;}
+    if(this.busyPub){this.pt=setTimeout(()=>this.doPublish(),500);return;}
+    this.busyPub=true;this.setState({pub:'saving'});
+    const d=this.state.data;
+    try{
+      const id=await this.token();
+      if(!id){this.busyPub=false;this.setState({pub:'locked'});return;}
+      const r=await fetch(CFG.db+'/.json?auth='+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({wbct26:d,wbct26rev:d.rev})});
+      if(r.status===401||r.status===403){this.busyPub=false;this.setState({pub:'denied'});return;}
+      if(!r.ok) throw new Error('http '+r.status);
+      this.busyPub=false;
+      if(this.state.data===d) this.setState({dirty:false,pub:'live'});else this.doPublish();
+    }catch(e){this.busyPub=false;this.setState({pub:'error'});this.pt=setTimeout(()=>this.doPublish(),5000);}
+  }
+  ask(text,yes,fn){this.setState({ask:{text,yes,fn}});}
+  async signIn(email,pw){
+    const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(CFG.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw,returnSecureToken:true})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const m=(j.error&&j.error.message)||'';const e=new Error(m);e.auth=/INVALID|PASSWORD|EMAIL_NOT_FOUND|USER_DISABLED|MISSING_PASSWORD/.test(m);e.many=/TOO_MANY/.test(m);throw e;}
+    const t={id:j.idToken,rt:j.refreshToken,exp:Date.now()+Number(j.expiresIn||3600)*1000,email};setTok(t);return t;
+  }
+  async pwSubmit(){
+    const S=this.state,a=S.pwA,email=(S.email||'').trim();
+    if(!CFG.db||!CFG.apiKey) return this.setState({pwErr:'This site is not connected to its database yet. Check config.js.'});
+    if(!email) return this.setState({pwErr:'Type the scorer email.'});
+    if(!a) return this.setState({pwErr:'Type the password.'});
+    this.setState({pwBusy:true,pwErr:''});
+    try{await this.signIn(email,a);this.setState({unlocked:true,forceScorer:true,pwBusy:false,pwA:'',pwB:'',pwErr:'',pwShow:false});this.pull();if(this.state.dirty) this.schedulePublish(200);}
+    catch(e){this.setState({pwBusy:false,pwA:'',pwErr:e.many?'Too many tries. Wait a few minutes and try again.':e.auth?'Wrong email or password. Try again.':'Could not reach the login server. Check the internet connection.'});}
+  }
+  async cpSubmit(){
+    const cp=this.state.cp,set=o=>this.setState({cp:Object.assign({},this.state.cp,o)}),t=getTok();
+    if(!t) return;
+    if(cp.b.length<8) return set({msg:'Use at least 8 characters.',bad:true});
+    if(cp.b!==cp.c) return set({msg:'The new passwords do not match.',bad:true});
+    set({busy:true,msg:''});
+    try{
+      const s=await this.signIn(t.email,cp.a);
+      const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:update?key='+encodeURIComponent(CFG.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:s.id,password:cp.b,returnSecureToken:true})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok) return set({busy:false,msg:/WEAK/.test(JSON.stringify(j))?'That password is too weak.':'Could not change the password.',bad:true});
+      setTok({id:j.idToken,rt:j.refreshToken,exp:Date.now()+Number(j.expiresIn||3600)*1000,email:t.email});
+      this.setState({cp:{open:false,a:'',b:'',c:'',msg:'',bad:false,busy:false,done:'Password changed. Use the new one next time.'}});
+    }catch(e){set({busy:false,a:'',msg:e.auth?'Current password is wrong.':'Could not reach the login server.',bad:true});}
+  }
+  MB(){return (this.props.oversPerInnings??10)*6;}
+  mut(fn){const d=JSON.parse(JSON.stringify(this.state.data));fn(d);d.rev=Date.now();lsSet(K,JSON.stringify(d));this.setState({data:d});this.schedulePublish();return d;}
+  defaultSel(d){
+    const l=d.liveId&&d.matches[d.liveId];
+    if(l&&(l.status==='live'||l.status==='result')) return d.liveId;
+    const nf=FIX.find(f=>{const [a,b]=fixTeams(d,f.id),r=d.matches[f.id];return a&&b&&!(r&&r.status==='done');});
+    return nf?nf.id:'';
+  }
+  sel(){return this.state.selId??this.defaultSel(this.state.data);}
+  ball(b,nb){
+    const id=this.sel(),MB=this.MB();let next=null;
+    this.mut(d=>{
+      const m=d.matches[id];if(!m||m.status!=='live') return;
+      const inn=m.inns[m.cur];if(!inn.st||!inn.bowler) return;
+      const now=Date.now();
+      const rec={t:b.t,r:b.r,x:b.x,bw:inn.bowler,bat:inn.st,at:now,prev:{st:inn.st,ns:inn.ns,bowler:inn.bowler,ol:inn.order.length}};
+      if(b.w){rec.w=b.w;rec.out=b.out||inn.st;if(b.fld) rec.fld=b.fld;}
+      if(!inn.startAt) inn.startAt=now;if(!m.startAt) m.startAt=now;
+      if(fhNext(inn)) rec.fh=true;
+      inn.balls.push(rec);
+      const ran=(b.t==='n'||b.t==='nb')?b.r:(b.t==='wd'?b.x-1:b.x);
+      const sw=()=>{const t=inn.st;inn.st=inn.ns;inn.ns=t;};
+      if(ran%2===1) sw();
+      if(b.w){if(inn.st===rec.out) inn.st=nb||'';else if(inn.ns===rec.out) inn.ns=nb||'';if(nb) inn.order.push(nb);}
+      const s=stats(inn),legal=b.t!=='wd'&&b.t!=='nb',overEnd=legal&&s.legal%6===0,done=s.w>=10||s.legal>=MB;
+      d.liveId=id;
+      if(m.cur===0){if(done){inn.endAt=now;m.cur=1;next='break';}else if(overEnd){sw();next='bowler';}}
+      else{const tg=stats(m.inns[0]).runs+1;if(s.runs>=tg||done){inn.endAt=now;m.status='result';next='end';}else if(overEnd){sw();next='bowler';}}
+      if(!next&&b.t==='nb') next='fh';
+    });
+    this.setState({modal:next==='end'?null:next,pick:{},wk:{},redo:Object.assign({},this.state.redo,{[id]:[]})},()=>{if(next==='end') this.openEnd();});
+  }
+  redoStep(){
+    const id=this.sel(),st=(this.state.redo[id]||[]).slice(),snap=st.pop();if(!snap) return;
+    this.mut(d=>{d.matches[id]=JSON.parse(snap);d.liveId=id;});
+    this.setState({redo:Object.assign({},this.state.redo,{[id]:st}),modal:null});
+  }
+  restart(){
+    const id=this.sel(),m=this.state.data.matches[id];if(!m) return;
+    this.ask('Restart this match? All balls, toss and players for this match will be cleared.','Restart match',()=>{
+    this.mut(d=>{const x=d.matches[id];if(x.custom) d.matches[id]={id,teamA:x.teamA,teamB:x.teamB,label:x.label,custom:true,status:'setup'};else delete d.matches[id];if(d.liveId===id) d.liveId=null;});
+    this.setState({redo:Object.assign({},this.state.redo,{[id]:[]}),modal:null,su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''}});});
+  }
+  abandon(){
+    const id=this.sel();
+    this.ask('Abandon this match? The score is kept and no winner is set. You can reopen or restart it later.','Abandon match',()=>{
+    this.mut(d=>{const m=d.matches[id];if(!m) return;m.status='abandoned';m.winner='';m.result='Match abandoned';m.endAt=Date.now();});
+    this.setState({modal:null});});
+  }
+  undo(){
+    const id=this.sel(),cur=this.state.data.matches[id];
+    if(!cur||!cur.inns||cur.status==='done'||(!cur.inns[0].balls.length&&!cur.inns[1].balls.length)) return;
+    this.setState({redo:Object.assign({},this.state.redo,{[id]:(this.state.redo[id]||[]).concat([JSON.stringify(cur)])})});
+    this.mut(d=>{
+      const m=d.matches[id];if(!m||!m.inns||m.status==='done') return;
+      let inn=m.inns[m.cur];
+      if(!inn.balls.length&&m.cur===1){Object.assign(inn,{st:'',ns:'',bowler:'',order:[],startAt:null});m.cur=0;inn=m.inns[0];}
+      const b=inn.balls.pop();if(!b) return;
+      const p=b.prev||{};inn.st=p.st||'';inn.ns=p.ns||'';inn.bowler=p.bowler||'';inn.order=inn.order.slice(0,p.ol!=null?p.ol:inn.order.length);
+      if(!inn.balls.length) inn.startAt=null;inn.endAt=null;m.status='live';
+      if(!m.inns[0].balls.length) m.startAt=null;
+    });
+    this.setState({modal:null});
+  }
+  delBall(i,idx){
+    const m=this.state.data.matches[this.sel()];if(!m) return;
+    if(i===m.cur&&idx===m.inns[i].balls.length-1&&m.status!=='done'){this.ask('Undo the latest ball?','Undo ball',()=>this.undo());return;}
+    this.ask('Delete this ball from the '+(i?'2nd':'1st')+' innings?','Delete ball',()=>this.mut(d=>{d.matches[m.id].inns[i].balls.splice(idx,1);}));
+  }
+  openEnd(){
+    const m=this.state.data.matches[this.sel()];if(!m) return;
+    const w=m.status==='result'?result(m,this.MB()).winner:null;
+    const top=Object.values(matchPlayers(m)).sort((a,b)=>b.pts-a.pts)[0];
+    this.setState({modal:'end',pick:{winner:w,motm:top?top.key:null}});
+  }
+  confirmEnd(){
+    const id=this.sel(),{winner,motm}=this.state.pick,MB=this.MB();if(!winner) return;
+    this.mut(d=>{
+      const m=d.matches[id];if(!m) return;
+      let txt=T(winner).name+' declared winner';
+      if(m.status==='result'){const r=result(m,MB);if(r.winner===winner) txt=r.text;else if(!r.winner) txt='Match tied · '+T(winner).name+' declared winner';}
+      m.status='done';m.winner=winner;m.result=txt;m.endAt=Date.now();d.liveId=id;
+      if(motm){const [team,name]=motm.split('|');m.motm={team,name};}
+    });
+    this.setState({modal:null});
+  }
+  confirmBowler(){
+    const id=this.sel(),bw=this.state.pick.bw;if(!bw) return;
+    this.mut(d=>{const m=d.matches[id];if(m) m.inns[m.cur].bowler=bw;});
+    this.setState({modal:null,pick:{}});
+  }
+  confirmBreak(){
+    const id=this.sel(),p=this.state.pick;if(!p.st||!p.ns||!p.bw||p.st===p.ns) return;
+    this.mut(d=>{const inn=d.matches[id].inns[1];inn.st=p.st;inn.ns=p.ns;inn.bowler=p.bw;inn.order=[p.st,p.ns];});
+    this.setState({modal:null,pick:{}});
+  }
+  confirmWicket(lastW){
+    const m=this.state.data.matches[this.sel()],inn=m.inns[m.cur],wk=this.state.wk;
+    if(!wk.type||(!lastW&&!wk.nb)) return;
+    const ro=wk.type==='Run Out';
+    this.ball({t:'n',r:ro?(wk.runs||0):0,x:0,w:wk.type,out:ro?(wk.out||inn.st):inn.st,fld:['Caught','Stumped','Run Out'].includes(wk.type)?wk.fld:null},wk.nb);
+  }
+  start(){
+    const id=this.sel(),S=this.state,su=S.su,[a,b]=fixTeams(S.data,id);
+    if(!a||!b||![a,b].includes(su.tossW)||!su.st||!su.ns||!su.bw||su.st===su.ns) return;
+    const other=su.tossW===a?b:a,bf=su.tossD==='bat'?su.tossW:other,bs=bf===a?b:a;
+    this.mut(d=>{
+      const old=d.matches[id]||{};
+      d.matches[id]={id,teamA:a,teamB:b,label:old.label||'',custom:!!old.custom,toss:{winner:su.tossW,decision:su.tossD},
+        inns:[{bat:bf,bowl:bs,balls:[],bowler:su.bw,st:su.st,ns:su.ns,order:[su.st,su.ns]},{bat:bs,bowl:bf,balls:[],bowler:'',st:'',ns:'',order:[]}],
+        cur:0,status:'live',winner:'',result:'',createdAt:Date.now()};
+      d.liveId=id;
+    });
+    this.setState({su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''},viewId:null});
+  }
+  reopen(){
+    const id=this.sel(),MB=this.MB();
+    this.mut(d=>{
+      const m=d.matches[id];if(!m) return;
+      if(!m.inns){delete d.matches[id];return;}
+      const s=stats(m.inns[m.cur]),ended=m.cur===1&&(s.runs>stats(m.inns[0]).runs||s.legal>=MB||s.w>=10);
+      m.status=ended?'result':'live';m.winner='';m.result='';m.manual=false;m.endAt=null;d.liveId=id;
+    });
+  }
+  setWinner(fid,t){
+    if(!this.state.manual||!t) return;
+    const [a,b]=fixTeams(this.state.data,fid);if(!a||!b) return;
+    this.mut(d=>{
+      const r=d.matches[fid];
+      if(r&&(r.status==='live'||r.status==='result')) return;
+      if(r&&r.status==='done'&&r.winner===t){if(r.manual&&!r.inns) delete d.matches[fid];return;}
+      d.matches[fid]=Object.assign({},r||{},{id:fid,teamA:a,teamB:b,status:'done',winner:t,result:T(t).name+' advanced (set manually)',manual:true});
+    });
+  }
+  editInn(fn){const id=this.sel();this.mut(d=>{const m=d.matches[id];if(m&&m.inns) fn(m.inns[m.cur],m);});}
+  rename(i,side,from,to){
+    if(!to||to===from) return;
+    const id=this.sel();
+    this.mut(d=>{
+      const inn=d.matches[id].inns[i],R=v=>v===from?to:v;
+      if(side==='bat'){
+        inn.balls.forEach(b=>{b.bat=R(b.bat);if(b.out) b.out=R(b.out);if(b.prev){b.prev.st=R(b.prev.st);b.prev.ns=R(b.prev.ns);}});
+        inn.st=R(inn.st);inn.ns=R(inn.ns);inn.order=inn.order.map(R);
+      } else {
+        inn.balls.forEach(b=>{b.bw=R(b.bw);if(b.fld) b.fld=R(b.fld);if(b.prev) b.prev.bowler=R(b.prev.bowler);});
+        inn.bowler=R(inn.bowler);
+      }
+      const m=d.matches[id];if(m.motm&&m.motm.name===from) m.motm.name=to;
+    });
+  }
+  applyToss(){
+    const id=this.sel(),m=this.state.data.matches[id];if(!m||!m.inns) return;
+    const tw=this.state.fixToss||m.toss.winner,dec=this.state.fixDec||m.toss.decision;
+    this.mut(d=>{
+      const x=d.matches[id];x.toss={winner:tw,decision:dec};
+      const bf=dec==='bat'?tw:(tw===x.teamA?x.teamB:x.teamA);
+      if(x.inns[0].bat!==bf) x.inns.forEach(inn=>{const t=inn.bat;inn.bat=inn.bowl;inn.bowl=t;});
+    });
+    this.setState({fixToss:null,fixDec:null});
+  }
+  view(m){
+    const MB=this.MB(),cur=m.cur||0,inn=m.inns[cur],s=stats(inn),s0=stats(m.inns[0]);
+    const bat=T(inn.bat),bowl=T(inn.bowl),inn2=cur===1;
+    const target=s0.runs+1,need=Math.max(0,target-s.runs),bl=MB-s.legal,rrr=bl>0?(need*6/bl).toFixed(2):'—';
+    let ticker;
+    if(m.status==='done') ticker=m.result;
+    else if(m.status==='result') ticker=result(m,MB).text;
+    else if(inn2) ticker=!inn.balls.length?'Innings break · '+bat.name+' need '+target+' runs to win':bat.name+' need '+pl(need,'run')+' from '+pl(bl,'ball');
+    else ticker=T(m.toss.winner).name+' won the toss and chose to '+m.toss.decision+' first';
+    const strip=inn2?[{l:'Target',v:target,c:AMB},{l:'Need',v:need,c:TXT},{l:'Balls left',v:bl,c:TXT},{l:'CRR',v:s.crr,c:TXT},{l:'RRR',v:rrr,c:AMB}]
+      :[{l:'CRR',v:s.crr,c:TXT},{l:'Projected',v:s.legal?Math.round(s.runs*MB/s.legal):'—',c:TXT},{l:'Extras',v:s.exT,c:TXT},{l:'4s / 6s',v:s.f4+' / '+s.s6,c:TXT}];
+    const last=s.overs[s.overs.length-1];
+    const thisOver=(last?last.balls:[]).map(x=>({t:x.t,bg:BC[x.k][0],fg:BC[x.k][1],bd:BC[x.k][2]}));
+    const bs=s.bowlers.find(b=>b.name===inn.bowler)||{name:inn.bowler||'—',balls:0,runs:0,w:0,m:0};
+    const crease=[inn.st,inn.ns].filter(Boolean).map(n=>{const b=s.batters.find(x=>x.name===n)||{r:0,b:0,f4:0,s6:0};const on=n===inn.st;return {name:n,star:on?' *':'',r:b.r,b:b.b,f4:b.f4,s6:b.s6,sr:b.b?(b.r*100/b.b).toFixed(1):'0.0',fg:on?AMB:TXT,bg:on?'#FDF3DC':'#F5F6F8'};});
+    const lw=s.fow[s.fow.length-1],lb=lw&&s.batters.find(x=>x.name===lw.who);
+    const f=fixOf(m.id),dateTs=m.startAt||m.createdAt;
+    const meta=[dateTs?fD(dateTs):(f?WHEN[f.day].split(' · ')[0]:''),m.startAt?'First ball '+fT(m.startAt):'Not started'].filter(Boolean).join(' · ');
+    const times=[{l:'First ball',v:fT(m.inns[0].startAt)},{l:'1st innings ended',v:fT(m.inns[0].endAt)},{l:'2nd innings started',v:fT(m.inns[1].startAt)},{l:m.status==='done'?'Match ended':'2nd innings ended',v:fT(m.endAt||m.inns[1].endAt)}].filter(x=>x.v);
+    return {title:title(m),meta,bat,bowl,score:s.runs+'/'+s.w,overs:s.oversTxt,strip,ticker,thisOver,noThisOver:!thisOver.length,
+      overNo:last?'Over '+last.n:'Over 1',overRuns:last?pl(last.runs,'run'):'',
+      crease,part:s.pR+' ('+s.pB+')',lastOut:lb?'Last out: '+lb.name+' '+lb.r+' ('+lb.b+')':'',
+      bowler:fmtB(bs,inn.bowler),bowlers:s.bowlers.map(b=>fmtB(b,inn.bowler)),noBowlers:!s.bowlers.length,
+      details:[{l:'Toss',v:T(m.toss.winner).name+', chose to '+m.toss.decision},{l:'Extras',v:s.exT+' (wd '+s.ex.wd+', nb '+s.ex.nb+', b '+s.ex.b+', lb '+s.ex.lb+')'},
+        inn2?{l:'1st innings',v:T(m.inns[0].bat).name+' '+s0.runs+'/'+s0.w+' ('+s0.oversTxt+')'}:{l:'Boundaries',v:s.f4+' fours · '+s.s6+' sixes'}].concat(times),
+      innLabel:inn2?'2nd innings':'1st innings',isLiveNow:m.status!=='done',isDone:m.status==='done',freeHit:m.status==='live'&&fhNext(inn)};
+  }
+  full(m){
+    return [0,1].filter(i=>played(m,i)).map(i=>{
+      const inn=m.inns[i],s=stats(inn),t=T(inn.bat),names=s.batters.map(b=>b.name);
+      const dnb=(SQ[inn.bat]||[]).filter(n=>!names.includes(n));
+      return {label:i?'2nd innings':'1st innings',emoji:t.emoji,name:t.name,score:s.runs+'/'+s.w,overs:'('+s.oversTxt+' ov)',rr:s.crr,exT:s.exT,
+        exText:'wd '+s.ex.wd+', nb '+s.ex.nb+', b '+s.ex.b+', lb '+s.ex.lb,
+        batters:s.batters.map(b=>({name:b.name,how:b.how,r:b.r,b:b.b,f4:b.f4,s6:b.s6,sr:b.b?(b.r*100/b.b).toFixed(1):'0.0'})),
+        dnb:dnb.join(', '),hasDnb:dnb.length>0&&dnb.length<13,
+        fow:s.fow.map(f=>({t:f.score+'-'+f.n,sub:f.who+', '+f.over+' ov'})),noFow:!s.fow.length,
+        bowlers:s.bowlers.map(b=>fmtB(b,null)),
+        times:[inn.startAt?'Started '+fT(inn.startAt):'',inn.endAt?'Ended '+fT(inn.endAt):''].filter(Boolean).join(' · ')};
+    });
+  }
+  renderVals(){
+    const S=this.state,d=S.data,MB=this.MB();
+    const ic={};for(const k in ICONS) ic[k]=mkIcon(ICONS[k],18);
+    ic.lockBig=mkIcon('Lock',30);ic.trophyBig=mkIcon('Trophy',34);ic.ball=mkIcon('CircleDot',15);
+    const setTab=k=>{lsSet('wbct26_tab',k);this.setState({tab:k});};
+    const scorerOK=S.forceScorer,tab=S.tab==='scorer'&&!scorerOK?'live':S.tab;
+    const tabDefs=[['live','Live','Radio'],['fix','Bracket','Trophy'],['teams','Teams','Users'],['awards','Awards','Award'],['rules','Rules & Info','BookOpen']];
+    if(scorerOK) tabDefs.push(['scorer','Scorer','KeyRound']);
+    const tabs=tabDefs.map(([k,l,i])=>({label:l,icon:mkIcon(i,16),onClick:()=>setTab(k),bg:tab===k?GOLD:'transparent',fg:tab===k?TXT:MUT}));
+    const liveDot=React.createElement('span',{style:{width:8,height:8,borderRadius:4,background:'#D92D35',animation:'wbpulse 1.4s infinite'}});
+    const chip=(label,on,fn,dis)=>({label,onClick:dis?()=>{}:fn,bg:dis?'#F1F2F4':on?'#FDF3DC':'#FFFFFF',fg:dis?'#A9AEB6':on?AMB:TXT,bd:dis?'#E3E6EA':on?'#E8B04A':'#CBD0D7',cursor:dis?'not-allowed':'pointer'});
+
+    // viewer
+    const recs=Object.values(d.matches).filter(m=>m.inns);
+    const viewOptions=recs.map(m=>({value:m.id,label:title(m)+' · '+T(m.teamA).name+' vs '+T(m.teamB).name+(m.status==='done'?' (Result)':' (Live)')}));
+    const has=id=>id&&d.matches[id]&&d.matches[id].inns;
+    const vid=has(S.viewId)?S.viewId:has(d.liveId)?d.liveId:(recs[0]&&recs[0].id);
+    const vrec=vid?d.matches[vid]:null;
+    const nf=FIX.find(f=>{const [a,b]=fixTeams(d,f.id),r=d.matches[f.id];return a&&b&&!(r&&r.status==='done');});
+    let nextUp={a:{},b:{}};if(nf){const [a,b]=fixTeams(d,nf.id);nextUp={title:nf.title,a:T(a),b:T(b),when:WHEN[nf.day]};}
+
+    // bracket
+    const card=(id,stub)=>{
+      const f=fixOf(id),r=d.matches[id],[a,b]=fixTeams(d,id),done=r&&r.status==='done',live=r&&(r.status==='live'||r.status==='result');
+      const st=done?['Completed','#FDF3DC',AMB]:(r&&r.status==='abandoned')?['Abandoned','#EEF0F3','#B4232A']:live?['Live','#FDECEC','#B4232A']:['Scheduled','#EEF0F3',MUT];
+      const can=S.manual&&a&&b&&!live;
+      const rows=[[a,f.a],[b,f.b]].map(([t,src])=>{
+        const tm=t?T(t):null,isW=done&&r.winner===t;let score='';
+        if(r&&r.inns&&t){const i=r.inns.findIndex(x=>x.bat===t);if(i>=0&&played(r,i)){const s=stats(r.inns[i]);score=s.runs+'/'+s.w+' ('+s.oversTxt+')';}}
+        return {emoji:tm?tm.emoji:'·',name:tm?tm.name:srcLabel(src),score,isW,bg:isW?'#FDF3DC':'transparent',fg:done&&!isW?'#8A919B':(tm?TXT:'#8A919B'),disabled:!can,cursor:can?'pointer':'default',onClick:()=>this.setWinner(id,t)};
+      });
+      let foot=done?r.result:WHEN[f.day].split(' · ')[0];
+      if(done&&r.motm) foot+=' · POTM: '+r.motm.name;
+      return {title:f.title,status:st[0],sBg:st[1],sFg:st[2],rows,stub,bd:id==='F'?'#E8B04A':'#D9DDE3',foot};
+    };
+    const cols=[{title:'Quarter-Finals',sub:'Match Day 1 · Sat 12 Dec',cards:['QF1','QF2','QF3','QF4'].map(i=>card(i,true))},
+      {title:'Semi-Finals',sub:'Match Day 2 · Sat 19 Dec',cards:['SF1','SF2'].map(i=>card(i,true))},
+      {title:'Finals',sub:'Match Day 2 · Sat 19 Dec',cards:['F','TP'].map(i=>card(i,false))}];
+
+    // awards
+    const all={},motms=[];
+    Object.values(d.matches).forEach(m=>{
+      if(!m.inns) return;const P=matchPlayers(m);
+      Object.values(P).forEach(p=>{const a=all[p.key]||(all[p.key]={key:p.key,team:p.team,name:p.name,r:0,b:0,f4:0,s6:0,w:0,balls:0,rc:0,m:0,c:0,st:0,ro:0,pts:0,mt:0,hs:0});
+        ['r','b','f4','s6','w','balls','rc','m','c','st','ro','pts'].forEach(k=>a[k]+=p[k]);a.mt++;a.hs=Math.max(a.hs,p.r);});
+      if(m.status==='done'&&m.motm){const p=P[m.motm.team+'|'+m.motm.name];motms.push({title:title(m),name:m.motm.name,team:T(m.motm.team).name,line:p?pline(p)+' · '+p.pts+' pts':''});}
+    });
+    const A=Object.values(all),tn=id=>T(id).emoji+' '+T(id).name;
+    const byPts=A.slice().sort((a,b)=>b.pts-a.pts),byR=A.filter(p=>p.r>0).sort((a,b)=>b.r-a.r||a.b-b.b),byW=A.filter(p=>p.w>0).sort((a,b)=>b.w-a.w||a.rc-b.rc);
+    const lead=byPts[0];
+    const pos=lead?{name:lead.name,team:tn(lead.team),stats:[{l:'Points',v:lead.pts},{l:'Runs',v:lead.r},{l:'Wickets',v:lead.w},{l:'Catches',v:lead.c}]}:{name:'To be decided',team:'Leader appears after the first ball',stats:[]};
+    const boards=[
+      {title:'Player of the Series standings',rows:byPts.slice(0,10).map((p,i)=>({rank:i+1,name:p.name,team:tn(p.team),sub:pline(p),v:p.pts})),empty:!byPts.length},
+      {title:'Most runs',rows:byR.slice(0,5).map((p,i)=>({rank:i+1,name:p.name,team:tn(p.team),sub:'HS '+p.hs+' · SR '+(p.b?(p.r*100/p.b).toFixed(0):0)+' · '+p.f4+'×4 '+p.s6+'×6',v:p.r})),empty:!byR.length},
+      {title:'Most wickets',rows:byW.slice(0,5).map((p,i)=>({rank:i+1,name:p.name,team:tn(p.team),sub:ovs(p.balls)+' ov · '+p.rc+' runs · Econ '+(p.balls?(p.rc*6/p.balls).toFixed(2):'0'),v:p.w})),empty:!byW.length}];
+
+    // scorer
+    const selVal=this.sel(),srec=d.matches[selVal];
+    const stat=m=>!m?'':m.status==='done'?' — Completed':m.status==='setup'?'':' — Live';
+    const matchOptions=FIX.map(f=>{const [a,b]=fixTeams(d,f.id);return {value:f.id,disabled:!(a&&b),label:f.short+' · '+(a&&b?T(a).name+' vs '+T(b).name:srcLabel(f.a)+' vs '+srcLabel(f.b))+stat(d.matches[f.id])};})
+      .concat(d.customs.filter(id=>d.matches[id]).map(id=>{const m=d.matches[id];return {value:id,disabled:false,label:'Custom · '+T(m.teamA).name+' vs '+T(m.teamB).name+stat(m)};}));
+    const modeNew=selVal==='__new',modeNone=selVal==='';
+    const modeSetup=!modeNew&&!modeNone&&(!srec||srec.status==='setup');
+    const modeLive=!!srec&&(srec.status==='live'||srec.status==='result');
+    const modeDone=!!srec&&(srec.status==='done'||srec.status==='abandoned');
+    const anyBalls=!!(srec&&srec.inns&&(srec.inns[0].balls.length||srec.inns[1].balls.length)),redoN=(S.redo[selVal]||[]).length;
+    const su=S.su,setSu=o=>this.setState({su:Object.assign({},su,o)});
+    const pick=on=>({bg:on?'#FDF3DC':'#FFFFFF',fg:on?AMB:TXT,bd:on?'#E8B04A':'#CBD0D7'});
+    let setup={toss:[],dec:[],selects:[]};
+    if(modeSetup){
+      const [a,b]=fixTeams(d,selVal),f=fixOf(selVal);
+      if(a&&b){
+        const tw=[a,b].includes(su.tossW)?su.tossW:null,bf=tw?(su.tossD==='bat'?tw:(tw===a?b:a)):null,bs=bf?(bf===a?b:a):null;
+        const ok=tw&&su.st&&su.ns&&su.bw&&su.st!==su.ns;
+        setup={title:f?f.title:'Custom Match',aName:T(a).emoji+' '+T(a).name,bName:T(b).emoji+' '+T(b).name,
+          toss:[a,b].map(t=>Object.assign({label:T(t).emoji+'  '+T(t).name,onClick:()=>setSu({tossW:t,st:'',ns:'',bw:''})},pick(tw===t))),
+          dec:[['bat','Bat first'],['bowl','Bowl first']].map(([k,l])=>Object.assign({label:l,onClick:()=>setSu({tossD:k,st:'',ns:'',bw:''})},pick(su.tossD===k))),
+          ready:!!tw,
+          selects:tw?[{label:'Striker · '+T(bf).name,value:su.st,options:SQ[bf],onChange:e=>setSu({st:e.target.value})},
+            {label:'Non-striker · '+T(bf).name,value:su.ns,options:SQ[bf].filter(n=>n!==su.st),onChange:e=>setSu({ns:e.target.value})},
+            {label:'Opening bowler · '+T(bs).name,value:su.bw,options:SQ[bs],onChange:e=>setSu({bw:e.target.value})}]:[],
+          cantStart:!ok,startBg:ok?GOLD:'#E3E6EA',startFg:ok?TXT:'#8A919B'};
+      }
+    }
+    const sm=modeLive?this.view(srec):{bat:{},bowler:{},crease:[]};
+    const cinn=srec&&srec.inns?srec.inns[srec.cur]:null;
+    let needPlayers=false,needText='',needKind=null;
+    if(modeLive&&srec.status==='live'&&cinn){
+      if(srec.cur===1&&!cinn.balls.length&&(!cinn.st||!cinn.ns||!cinn.bowler)){needPlayers=true;needText='Select openers and bowler for the 2nd innings.';needKind='break';}
+      else if(!cinn.bowler){needPlayers=true;needText='Select the bowler for this over.';needKind='change';}
+      else if(!cinn.st||!cinn.ns){needPlayers=true;needText='A batter is missing. Set them in Fix mistakes below.';needKind='fix';}
+    }
+    let done={lines:[],cands:[]};
+    if(modeDone){
+      const P=srec.inns?Object.values(matchPlayers(srec)).sort((a,b)=>b.pts-a.pts):[];
+      done={title:title(srec),state:srec.status==='abandoned'?'Abandoned':'Completed',result:srec.result,motm:srec.motm?srec.motm.team+'|'+srec.motm.name:'',
+        lines:(srec.inns||[]).filter((x,i)=>played(srec,i)).map(x=>{const s=stats(x);return {name:T(x.bat).emoji+' '+T(x.bat).name,score:s.runs+'/'+s.w+' ('+s.oversTxt+')'};}),
+        cands:P.map(p=>({value:p.key,label:p.name+' ('+T(p.team).name+') · '+p.pts+' pts'}))};
+    }
+
+    // fix panel
+    let fx={crease:[],toss:[],dec:[],rename:[],logs:[]};
+    if(srec&&srec.inns){
+      const ft=S.fixToss||srec.toss.winner,fd=S.fixDec||srec.toss.decision;
+      fx.hasCrease=srec.status!=='done';
+      if(cinn) fx.crease=[
+        {label:'Striker',value:cinn.st,options:SQ[cinn.bat],onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.st=v;if(v&&!inn.order.includes(v)) inn.order.push(v);});}},
+        {label:'Non-striker',value:cinn.ns,options:SQ[cinn.bat],onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.ns=v;if(v&&!inn.order.includes(v)) inn.order.push(v);});}},
+        {label:'Bowler',value:cinn.bowler,options:SQ[cinn.bowl],onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.bowler=v;});}}];
+      fx.toss=[srec.teamA,srec.teamB].map(t=>Object.assign({label:'Toss: '+T(t).name,onClick:()=>this.setState({fixToss:t})},pick(ft===t)));
+      fx.dec=[['bat','Chose to bat'],['bowl','Chose to bowl']].map(([k,l])=>Object.assign({label:l,onClick:()=>this.setState({fixDec:k})},pick(fd===k)));
+      fx.tossNow='Currently: '+T(srec.inns[0].bat).name+' batting first.';
+      [0,1].forEach(i=>{
+        const inn=srec.inns[i];if(!played(srec,i)) return;const s=stats(inn);
+        const row=(side,n,squad)=>({name:n,flag:squad.includes(n)?'':'not in squad',options:squad.includes(n)?squad:[n].concat(squad),onChange:e=>this.rename(i,side,n,e.target.value)});
+        const batN=s.batters.map(b=>b.name),bowlN=[...new Set(s.bowlers.map(b=>b.name).concat(s.fielders.map(f=>f.name)))];
+        if(batN.length) fx.rename.push({title:(i?'2nd':'1st')+' innings · '+T(inn.bat).name+' batters',rows:batN.map(n=>row('bat',n,SQ[inn.bat]||[]))});
+        if(bowlN.length) fx.rename.push({title:(i?'2nd':'1st')+' innings · '+T(inn.bowl).name+' bowlers & fielders',rows:bowlN.map(n=>row('bowl',n,SQ[inn.bowl]||[]))});
+        if(inn.balls.length){
+          const ovl=[];let legal=0;
+          inn.balls.forEach((b,idx)=>{const oi=Math.floor(legal/6);if(!ovl[oi]) ovl[oi]={label:'Over '+(oi+1)+' · '+b.bw,balls:[]};const l=lab(b),c=BC[l.k];ovl[oi].balls.push({t:l.t,bg:c[0],fg:c[1],bd:c[2],onClick:()=>this.delBall(i,idx)});if(b.t!=='wd'&&b.t!=='nb') legal++;});
+          fx.logs.push({title:(i?'2nd':'1st')+' innings · '+T(inn.bat).name,overs:ovl});
+        }
+      });
+      fx.noRename=!fx.rename.length;
+    }
+
+    // modal
+    let M={groups:[]};const mk=S.modal;
+    const ball=b=>()=>this.ball(b);
+    const ex=(title,sub,opts)=>({title,sub,groups:[{title:'Select',chips:opts}],showCta:false});
+    if(mk==='wd') M=ex('Wide','+1 run and an extra ball. Add any runs taken.',[0,1,2,3,4].map(n=>chip(n?'Wd + '+n:'Wd',false,ball({t:'wd',r:0,x:1+n}))));
+    else if(mk==='nb') M=ex('No-ball','+1 run and an extra ball. Add runs off the bat.',[0,1,2,3,4,6].map(n=>chip(n?'Nb + '+n:'Nb',false,ball({t:'nb',r:n,x:1}))));
+    else if(mk==='b') M=ex('Bye','Runs without bat contact. Not charged to the bowler.',[1,2,3,4].map(n=>chip(pl(n,'bye'),false,ball({t:'b',r:0,x:n}))));
+    else if(mk==='lb') M=ex('Leg-bye','Runs off the body. Not charged to the bowler.',[1,2,3,4].map(n=>chip(n+' leg-bye'+(n>1?'s':''),false,ball({t:'lb',r:0,x:n}))));
+    else if(mk==='w'&&cinn){
+      const wk=S.wk,s=stats(cinn),setW=o=>this.setState({wk:Object.assign({},wk,o)}),ro=wk.type==='Run Out',lastW=s.w>=9,fh=fhNext(cinn);
+      const g=[{title:fh?'How out · free hit: run out only':'How out',chips:WTYPES.map(t=>chip(t,wk.type===t,()=>setW({type:t}),fh&&t!=='Run Out'))}];
+      if(ro){g.push({title:'Who is out',chips:[cinn.st,cinn.ns].filter(Boolean).map(n=>chip(n+(n===cinn.st?' (striker)':''),(wk.out||cinn.st)===n,()=>setW({out:n})))});
+        g.push({title:'Runs completed',chips:[0,1,2,3].map(n=>chip(String(n),(wk.runs||0)===n,()=>setW({runs:n})))});}
+      if(['Caught','Stumped','Run Out'].includes(wk.type)) g.push({title:'Fielder (optional)',chips:(SQ[cinn.bowl]||[]).map(n=>chip(n,wk.fld===n,()=>setW({fld:wk.fld===n?null:n})))});
+      if(!lastW) g.push({title:'New batter',chips:(SQ[cinn.bat]||[]).filter(n=>!cinn.order.includes(n)).map(n=>chip(n,wk.nb===n,()=>setW({nb:n})))});
+      const ok=wk.type&&(lastW||wk.nb)&&(!fh||ro);
+      M={title:fh?'Wicket on a free hit':'Wicket',sub:cinn.st+' on strike · '+cinn.bowler+' bowling'+(fh?' · only a run out counts':''),groups:g,showCta:true,cta:'Confirm wicket',cant:!ok,ctaBg:ok?'#D92D35':'#E3E6EA',ctaFg:ok?'#FFFFFF':'#8A919B',onConfirm:()=>this.confirmWicket(lastW)};
+    }
+    else if(mk==='fh'&&cinn){
+      const no=()=>{this.editInn(inn=>{const lb=inn.balls[inn.balls.length-1];if(lb&&lb.t==='nb') lb.nbFh=false;});this.setState({modal:null});};
+      M={title:'Free hit next ball?',sub:'No-ball called. The next delivery is a free hit: the batter can only be out run out, and a wide or another no-ball keeps it going.',
+        groups:[{title:'Next ball',chips:[chip('Yes, free hit',true,()=>this.setState({modal:null})),chip('No free hit',false,no)]}],showCta:false};
+    }
+    else if((mk==='bowler'||mk==='change')&&cinn){
+      const s=stats(cinn),last=s.overs[s.overs.length-1],prevB=mk==='bowler'?cinn.bowler:null,p=S.pick;
+      const chips=(SQ[cinn.bowl]||[]).map(n=>{const b=s.bowlers.find(x=>x.name===n);return chip(n+(b?' · '+ovs(b.balls):''),p.bw===n,()=>this.setState({pick:{bw:n}}),n===prevB);});
+      M={title:mk==='bowler'?'End of over '+(last?last.n:''):'Change bowler',sub:mk==='bowler'?prevB+' finished the over. Choose the next bowler.':'Choose the bowler for this over.',groups:[{title:T(cinn.bowl).name+' bowlers',chips}],showCta:true,cta:'Confirm bowler',cant:!p.bw,ctaBg:p.bw?GOLD:'#E3E6EA',ctaFg:p.bw?TXT:'#8A919B',onConfirm:()=>this.confirmBowler()};
+    }
+    else if(mk==='break'&&srec&&srec.inns){
+      const i1=srec.inns[1],s0=stats(srec.inns[0]),p=S.pick,setP=o=>this.setState({pick:Object.assign({},p,o)});
+      const bsq=SQ[i1.bat]||[],wsq=SQ[i1.bowl]||[],ok=p.st&&p.ns&&p.bw&&p.st!==p.ns;
+      M={title:'Innings break',sub:T(srec.inns[0].bat).name+' scored '+s0.runs+'/'+s0.w+' ('+s0.oversTxt+'). '+T(i1.bat).name+' need '+(s0.runs+1)+' to win.',
+        groups:[{title:'Striker · '+T(i1.bat).name,chips:bsq.map(n=>chip(n,p.st===n,()=>setP({st:n}),n===p.ns))},
+          {title:'Non-striker',chips:bsq.map(n=>chip(n,p.ns===n,()=>setP({ns:n}),n===p.st))},
+          {title:'Opening bowler · '+T(i1.bowl).name,chips:wsq.map(n=>chip(n,p.bw===n,()=>setP({bw:n})))}],
+        showCta:true,cta:'Start 2nd innings',cant:!ok,ctaBg:ok?GOLD:'#E3E6EA',ctaFg:ok?TXT:'#8A919B',onConfirm:()=>this.confirmBreak()};
+    }
+    else if(mk==='end'&&srec){
+      const r=srec.status==='result'?result(srec,MB):null,p=S.pick,setP=o=>this.setState({pick:Object.assign({},p,o)});
+      const P=srec.inns?Object.values(matchPlayers(srec)).sort((a,b)=>b.pts-a.pts).slice(0,8):[];
+      M={title:'End match & declare winner',sub:r?r.text+(r.winner?'.':'. Select the winner (e.g. after a super over).'):'Ending early. Select the winning team.',
+        groups:[{title:'Winner',chips:[srec.teamA,srec.teamB].map(t=>chip(T(t).emoji+'  '+T(t).name,p.winner===t,()=>setP({winner:t})))},
+          {title:'Player of the Match (suggested by points)',chips:P.map(x=>chip(x.name+' · '+T(x.team).name+' · '+x.pts+' pts',p.motm===x.key,()=>setP({motm:x.key})))}],
+        showCta:true,cta:'Declare winner & save',cant:!p.winner,ctaBg:p.winner?GOLD:'#E3E6EA',ctaFg:p.winner?TXT:'#8A919B',onConfirm:()=>this.confirmEnd()};
+    }
+    const openM=k=>()=>{if(srec&&srec.status==='live'&&!needPlayers) this.setState({modal:k,wk:{},pick:{}});};
+    const sc=ball;
+
+    const pm={off:['Not connected','#EEF0F3',MUT],connecting:['Connecting…','#FDF3DC',AMB],live:['Live','#E3F4E9','#15803D'],pending:['Sending…','#FDF3DC',AMB],saving:['Sending…','#FDF3DC',AMB],error:['Offline · will retry','#FDECEC','#B4232A'],locked:['Log in to send','#FDECEC','#B4232A'],denied:['Not allowed','#FDECEC','#B4232A']};
+    const sy=pm[S.pub]||pm.off;
+    let shareUrl='';try{shareUrl=location.origin+location.pathname;}catch(e){}
+    const pubText=S.pub==='off'?'This site is not connected to its database yet, so scores stay on this device. Add the database details in config.js.'
+      :S.pub==='denied'?'The database refused this login. Check that the rules name this scorer email.'
+      :S.pub==='error'?'No connection right now. Scores are kept on this device and sent as soon as the internet is back.'
+      :'Every ball is sent the moment you tap it. Everyone with the viewer link sees it within about 5 seconds, without refreshing.';
+    const cp=S.cp,setCp=o=>this.setState({cp:Object.assign({},S.cp,o)});
+    const cpv={open:cp.open,label:cp.open?'Cancel password change':'Change password',toggle:()=>setCp({open:!cp.open,a:'',b:'',c:'',msg:'',done:''}),
+      a:cp.a,b:cp.b,c:cp.c,onA:e=>setCp({a:e.target.value,msg:''}),onB:e=>setCp({b:e.target.value,msg:''}),onC:e=>setCp({c:e.target.value,msg:''}),
+      hasMsg:!!cp.msg,msg:cp.msg,msgFg:cp.bad?'#B4232A':'#15803D',busy:cp.busy,hasDone:!!cp.done&&!cp.open,done:cp.done,
+      submit:e=>{e.preventDefault();this.cpSubmit();}};
+    const pwSetup=false;
+    const pw={setup:false,email:S.email,onEmail:e=>this.setState({email:e.target.value,pwErr:''}),sub:'Log in with the scorer email and password. Letters, numbers and symbols all work.',
+      type:S.pwShow?'text':'password',a:S.pwA,b:S.pwB,ac:pwSetup?'new-password':'current-password',show:S.pwShow,
+      onA:e=>this.setState({pwA:e.target.value,pwErr:''}),onB:e=>this.setState({pwB:e.target.value,pwErr:''}),onShow:e=>this.setState({pwShow:e.target.checked}),
+      hasErr:!!S.pwErr,err:S.pwErr,busy:S.pwBusy,cta:S.pwBusy?'Checking…':pwSetup?'Set password & unlock':'Unlock',submit:e=>{e.preventDefault();this.pwSubmit();}};
+
+    return {
+      ic,tabs,liveDot,maxOv:MB/6,
+      isLive:tab==='live',isFix:tab==='fix',isTeams:tab==='teams',isAwards:tab==='awards',isRules:tab==='rules',isScorer:tab==='scorer',
+      hasView:!!vrec,noView:!vrec,v:vrec?this.view(vrec):{bat:{},bowl:{},crease:[]},viewOptions,viewSel:vid||'',
+      onViewChange:e=>this.setState({viewId:e.target.value}),hasNext:!!nf,nextUp,
+      showFull:S.showFull&&!!vrec,full:vrec?this.full(vrec):[],toggleFull:()=>this.setState({showFull:!S.showFull}),
+      fullLabel:S.showFull?'Hide full scorecard':'Full scorecard',fullIcon:S.showFull?ic.up:ic.down,
+      cols,manual:S.manual,manualDisabled:!S.unlocked,
+      manualLabel:!S.unlocked?'Scorer login needed to set winners':S.manual?'Done editing':'Set winners manually',
+      manualBg:S.manual?GOLD:'#FFFFFF',manualFg:S.unlocked?TXT:'#8A919B',manualBd:S.unlocked?'#16191E':'#D9DDE3',
+      toggleManual:()=>this.setState({manual:!S.manual}),
+      teamsView:TEAMS.map(t=>({emoji:t.emoji,name:t.name,dept:t.dept,players:SQ[t.id].map((n,i)=>({n:i+1,name:n,role:i===0?'C':i===1?'VC':'',hasRole:i<2}))})),
+      pos,boards,motms,noMotm:!motms.length,
+      rules:RULES.map(([t,i],k)=>({n:k+1,t,icon:mkIcon(i,18)})),
+      locked:!S.unlocked,unlocked:S.unlocked,
+      pw,cp:cpv,
+      lock:()=>{setTok(null);this.setState({unlocked:false,manual:false});},
+      resetAll:()=>this.ask('Delete ALL match data and bracket progress for everyone?','Delete everything',()=>{const e=norm({});this.mut(d=>{Object.keys(d).forEach(k=>delete d[k]);Object.assign(d,e);});this.setState({selId:null,viewId:null});}),
+      selVal,matchOptions,onSel:e=>this.setState({selId:e.target.value,su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''},fixToss:null,fixDec:null}),
+      modeNone,modeNew,modeSetup,modeLive,modeDone,setup,sm,done,
+      onMotm:e=>{const v=e.target.value,id=selVal;this.mut(d=>{const m=d.matches[id];if(!v) delete m.motm;else{const [team,name]=v.split('|');m.motm={team,name};}});},
+      teamOptions:TEAMS.map(t=>({value:t.id,label:t.emoji+' '+t.name})),customA:S.customA,customB:S.customB,sameTeams:S.customA===S.customB,
+      onCustomA:e=>this.setState({customA:e.target.value}),onCustomB:e=>this.setState({customB:e.target.value}),
+      createCustom:()=>{if(S.customA===S.customB) return;const id='C'+Date.now().toString(36);this.mut(d=>{d.matches[id]={id,teamA:S.customA,teamB:S.customB,label:'Custom Match',custom:true,status:'setup'};d.customs=d.customs.concat(id);});this.setState({selId:id});},
+      startMatch:()=>this.start(),
+      needPlayers,needText,openNeed:()=>{if(needKind==='fix') this.setState({fixOpen:true});else this.setState({modal:needKind,pick:{}});},
+      isResultPending:modeLive&&srec.status==='result',padOpacity:modeLive&&(srec.status==='result'||needPlayers)?0.35:1,
+      s0:sc({t:'n',r:0,x:0}),s1:sc({t:'n',r:1,x:0}),s2:sc({t:'n',r:2,x:0}),s3:sc({t:'n',r:3,x:0}),s4:sc({t:'n',r:4,x:0}),s6:sc({t:'n',r:6,x:0}),
+      oW:openM('w'),oWd:openM('wd'),oNb:openM('nb'),oB:openM('b'),oLb:openM('lb'),
+      swapStrike:()=>this.editInn(inn=>{const t=inn.st;inn.st=inn.ns;inn.ns=t;}),
+      changeBowler:()=>this.setState({modal:'change',pick:{}}),
+      undo:()=>this.undo(),redo:()=>this.redoStep(),cantUndo:!anyBalls,cantRedo:!redoN,undoOp:anyBalls?1:0.4,redoOp:redoN?1:0.4,
+      restartMatch:()=>this.restart(),abandonMatch:()=>this.abandon(),openEnd:()=>this.openEnd(),reopen:()=>this.reopen(),
+      viewOnBoard:()=>{setTab('live');this.setState({viewId:selVal});},
+      hasMatchRec:!!(srec&&srec.inns),fixOpen:S.fixOpen,fixIcon:S.fixOpen?ic.up:ic.down,toggleFixPanel:()=>this.setState({fixOpen:!S.fixOpen}),fx,
+      applyToss:()=>this.applyToss(),
+      hasModal:!!M.title,M,closeModal:()=>this.setState({modal:null,wk:{},pick:{}}),
+      syncLabel:sy[0],syncBg:sy[1],syncFg:sy[2],pubText,
+      canPublishNow:S.unlocked&&S.dirty&&S.pub==='error',publishNow:()=>this.doPublish(),
+      shareUrl,scorerUrl:shareUrl+'#scorer',copyLabel:S.copied?'Copied':'Copy link',
+      copyShare:()=>{const done=()=>{this.setState({copied:true});setTimeout(()=>this.setState({copied:false}),1800);};try{navigator.clipboard.writeText(shareUrl).then(done,done);}catch(e){done();}},
+      hasAsk:!!S.ask,askText:S.ask?S.ask.text:'',askYes:S.ask?S.ask.yes:'',askNo:()=>this.setState({ask:null}),
+      askGo:()=>{const f=S.ask&&S.ask.fn;this.setState({ask:null});if(f) f();}
+    };
+  }
+}
+</script>
+</body>
+</html>

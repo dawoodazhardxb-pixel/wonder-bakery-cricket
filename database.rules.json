@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "wbct26": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'PUT-SCORER-EMAIL-HERE'"
+    },
+    "wbct26rev": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'PUT-SCORER-EMAIL-HERE'"
+    }
+  }
+}
