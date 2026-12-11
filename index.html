@@ -658,8 +658,9 @@ a:hover{color:#6B4300}
           </select>
         </label>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-if value="{{ isMaster }}">
           <button onClick="{{ reopen }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:1.5px solid #16191E;background:#FFFFFF;color:#16191E;font-weight:700;font-size:15px;cursor:pointer">{{ ic.rotate }}Reopen match</button>
-          <button onClick="{{ restartMatch }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:15px;cursor:pointer">{{ ic.rotate }}Restart from scratch</button>
+          <button onClick="{{ restartMatch }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:15px;cursor:pointer">{{ ic.rotate }}Restart from scratch</button></sc-if>
           <button onClick="{{ viewOnBoard }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;border:none;background:#F2B33D;color:#16191E;font-weight:700;font-size:15px;cursor:pointer">{{ ic.eye }}View on scoreboard</button>
         </div>
       </div>
@@ -1272,6 +1273,7 @@ class Component extends DCLogic {
   }
   restart(){
     const id=this.sel(),m=this.state.data.matches[id];if(!m) return;
+    if((m.status==='done'||m.status==='abandoned')&&!this.isMaster()) return;
     this.ask('Restart this match? All balls, toss and players for this match will be cleared.','Restart match',()=>{
     this.mut(d=>{const x=d.matches[id];if(x.custom) d.matches[id]={id,teamA:x.teamA,teamB:x.teamB,label:x.label,custom:true,status:'setup'};else delete d.matches[id];if(d.liveId===id) d.liveId=null;});
     this.setState({redo:Object.assign({},this.state.redo,{[id]:[]}),modal:null,su:{tossW:null,tossD:'bat',st:'',ns:'',bw:'',xa:null,xb:null}});});
@@ -1351,6 +1353,7 @@ class Component extends DCLogic {
     this.setState({su:{tossW:null,tossD:'bat',st:'',ns:'',bw:'',xa:null,xb:null},viewId:null});
   }
   reopen(){
+    if(!this.isMaster()) return;
     const id=this.sel(),MB=this.MB();
     this.ask('Reopen this match? The result and winner will be cleared so scoring can continue.','Yes, reopen',()=>
     this.mut(d=>{
@@ -1693,7 +1696,7 @@ class Component extends DCLogic {
       undo:()=>this.undo(),redo:()=>this.redoStep(),cantUndo:!anyBalls,cantRedo:!redoN,undoOp:anyBalls?1:0.4,redoOp:redoN?1:0.4,
       restartMatch:()=>this.restart(),abandonMatch:()=>this.abandon(),openEnd:()=>this.openEnd(),reopen:()=>this.reopen(),
       viewOnBoard:()=>{setTab('live');this.setState({viewId:selVal});},
-      hasMatchRec:!!(srec&&srec.inns),fixOpen:S.fixOpen,fixIcon:S.fixOpen?ic.up:ic.down,toggleFixPanel:()=>this.setState({fixOpen:!S.fixOpen}),fx,
+      hasMatchRec:!!(srec&&srec.inns&&(isM||(srec.status!=='done'&&srec.status!=='abandoned'))),fixOpen:S.fixOpen,fixIcon:S.fixOpen?ic.up:ic.down,toggleFixPanel:()=>this.setState({fixOpen:!S.fixOpen}),fx,
       applyToss:()=>this.applyToss(),
       hasModal:!!M.title,M,closeModal:()=>this.setState({modal:null,wk:{},pick:{}}),
       syncLabel:sy[0],syncBg:sy[1],syncFg:sy[2],pubText,
