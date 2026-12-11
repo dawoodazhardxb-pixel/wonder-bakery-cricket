@@ -470,7 +470,7 @@ a:hover{color:#6B4300}
           <option value="__new">+ New custom match</option>
         </select>
         <button onClick="{{ lock }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.lock }}Lock</button>
-        <sc-if value="{{ isMaster }}"><button onClick="{{ openCp }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.key }}Change master password</button></sc-if>
+        
       </div>
     </div>
 
@@ -766,20 +766,7 @@ a:hover{color:#6B4300}
         </div>
         <span style="font-size:13px;color:#5A626D;line-height:1.5">Scorer link for your own phone or laptop: {{ scorerUrl }}</span>
       </div>
-      <sc-if value="{{ isMaster }}"><div id="cp-panel" style="border-top:1px solid #EDEFF2;padding-top:12px;display:flex;flex-direction:column;gap:10px">
-        <button onClick="{{ cp.toggle }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.key }}{{ cp.label }}</button>
-        <sc-if value="{{ cp.open }}">
-          <form onSubmit="{{ cp.submit }}" style="display:flex;flex-direction:column;gap:10px;max-width:420px">
-            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Current password<input type="password" value="{{ cp.a }}" onChange="{{ cp.onA }}" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
-            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">New password<input type="password" value="{{ cp.b }}" onChange="{{ cp.onB }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
-            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Confirm new password<input type="password" value="{{ cp.c }}" onChange="{{ cp.onC }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
-            <sc-if value="{{ cp.hasMsg }}"><span style="font-size:14px;font-weight:700;color:{{ cp.msgFg }}">{{ cp.msg }}</span></sc-if>
-            <button type="submit" disabled="{{ cp.busy }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Save new password</button>
-          </form>
-        </sc-if>
-        <sc-if value="{{ cp.hasDone }}"><span style="font-size:14px;font-weight:700;color:#15803D">{{ cp.done }}</span></sc-if>
-      </div>
-      <button onClick="{{ resetAll }}" style="align-self:flex-start;padding:10px 14px;border-radius:8px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:13px;cursor:pointer">Reset all tournament data</button></sc-if>
+
     </div>
   </sc-if>
 </div>
@@ -815,7 +802,39 @@ a:hover{color:#6B4300}
       <button onClick="{{ ms.resetSquad }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">Restore original</button>
     </div>
   </div>
-  <span style="font-size:13px;color:#5A626D;line-height:1.5">Your own master password, the Playing XI of a started match (Scorer › Fix mistakes) and Reset all tournament data are also master only.</span>
+    <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">Playing XI of a started match</span>
+    <sc-if value="{{ ms.xiNone }}"><span style="font-size:14px;color:#5A626D">No match has started yet. Before the toss, the scorer picks the XI on the Scorer tab.</span></sc-if>
+    <sc-if value="{{ ms.xiAny }}">
+      <select value="{{ ms.xiSel }}" onChange="{{ ms.onXiSel }}" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:16px"><sc-for list="{{ ms.xiOpts }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select>
+      <sc-for list="{{ ms.xis }}" as="x">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:700;font-size:15px">{{ x.title }}</span><span style="font-weight:700;font-size:14px;color:{{ x.cntFg }}">{{ x.count }} / 11</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ x.chips }}" as="c"><button onClick="{{ c.onClick }}" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:14px;cursor:pointer">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+      </sc-for>
+    </sc-if>
+  </div>
+  <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">Master password and reset</span>
+      <div id="cp-panel" style="display:flex;flex-direction:column;gap:10px">
+        <button onClick="{{ cp.toggle }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.key }}{{ cp.label }}</button>
+        <sc-if value="{{ cp.open }}">
+          <form onSubmit="{{ cp.submit }}" style="display:flex;flex-direction:column;gap:10px;max-width:420px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Current password<input type="password" value="{{ cp.a }}" onChange="{{ cp.onA }}" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">New password<input type="password" value="{{ cp.b }}" onChange="{{ cp.onB }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Confirm new password<input type="password" value="{{ cp.c }}" onChange="{{ cp.onC }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+            <sc-if value="{{ cp.hasMsg }}"><span style="font-size:14px;font-weight:700;color:{{ cp.msgFg }}">{{ cp.msg }}</span></sc-if>
+            <button type="submit" disabled="{{ cp.busy }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Save new password</button>
+          </form>
+        </sc-if>
+        <sc-if value="{{ cp.hasDone }}"><span style="font-size:14px;font-weight:700;color:#15803D">{{ cp.done }}</span></sc-if>
+      </div>
+      <button onClick="{{ resetAll }}" style="align-self:flex-start;padding:10px 14px;border-radius:8px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:13px;cursor:pointer">Reset all tournament data</button>
+  </div>
+
 </div>
 </sc-if>
 </main>
@@ -1102,7 +1121,7 @@ class Component extends DCLogic {
       if(document.hidden) return;
       fetch(CFG.db+'/wbct26rev.json',{cache:'no-store'}).then(r=>{if(!r.ok) throw 0;return r.json();}).then(rv=>{
         if(!this.state.dirty&&this.state.pub!=='saving') this.setState({pub:'live'});
-        if((rv||0)>(this.state.data.rev||0)) this.pull();
+        const lr=this.state.data.rev||0;if(rv&&(rv>lr||(rv!==lr&&!this.state.dirty))) this.pull();
       }).catch(()=>{if(!this.state.dirty) this.setState({pub:'error'});});
     };
     this.tick=tick;tick();this.poll=setInterval(tick,4000);
@@ -1111,7 +1130,8 @@ class Component extends DCLogic {
   pull(){if(!CFG.db) return;fetch(this.url(),{cache:'no-store'}).then(r=>r.json()).then(x=>this.take(x)).catch(()=>{});}
   take(rem){
     if(!this.state.dirty&&this.state.pub!=='saving') this.setState({pub:'live'});
-    if(!rem||typeof rem!=='object'||(rem.rev||0)<=(this.state.data.rev||0)) return;
+    if(!rem||typeof rem!=='object') return;const rr=rem.rev||0,lr=this.state.data.rev||0;
+    if(rr===lr||(rr<lr&&this.state.dirty)) return;
     const d=norm(rem);lsSet(K,JSON.stringify(d));this.setState({data:d});
   }
   async token(){
@@ -1214,7 +1234,7 @@ class Component extends DCLogic {
     }catch(e){set({busy:false,a:'',msg:e.auth?'Current password is wrong.':'Could not reach the login server.',bad:true});}
   }
   MB(){return (this.props.oversPerInnings??10)*6;}
-  mut(fn){const d=JSON.parse(JSON.stringify(this.state.data));fn(d);d.rev=Date.now();lsSet(K,JSON.stringify(d));this.setState({data:d});this.schedulePublish();return d;}
+  mut(fn){const d=JSON.parse(JSON.stringify(this.state.data));fn(d);d.rev=Math.max(Date.now(),(this.state.data.rev||0)+1);lsSet(K,JSON.stringify(d));this.setState({data:d});this.schedulePublish();return d;}
   defaultSel(d){
     const l=d.liveId&&d.matches[d.liveId];
     if(l&&(l.status==='live'||l.status==='result')) return d.liveId;
@@ -1552,7 +1572,7 @@ class Component extends DCLogic {
         }
       });
       fx.noRename=!fx.rename.length;
-      fx.hasXi=this.isMaster();
+      fx.hasXi=false;
       fx.xis=fx.hasXi?[srec.teamA,srec.teamB].map(t=>{const x=XI(srec,t);return {title:T(t).emoji+' '+T(t).name+' · Playing XI',count:x.length,cntFg:x.length===11?'#15803D':'#B4232A',
         chips:SQ[t].map(n=>{const on=x.includes(n);return {label:(on?'✓ ':'')+n,onClick:()=>this.toggleXI(srec.id,t,n),bg:on?'#FDF3DC':'#FFFFFF',fg:on?AMB:'#5A626D',bd:on?'#E8B04A':'#CBD0D7'};})};}):[];
     }
@@ -1613,7 +1633,7 @@ class Component extends DCLogic {
       :S.pub==='error'?'No connection right now. Scores are kept on this device and sent as soon as the internet is back.'
       :'Every ball is sent the moment you tap it. Everyone with the viewer link sees it within about 5 seconds, without refreshing.';
     const cp=S.cp,setCp=o=>this.setState({cp:Object.assign({},S.cp,o)});
-    const cpv={open:cp.open,label:cp.open?'Cancel password change':'Change password',toggle:()=>setCp({open:!cp.open,a:'',b:'',c:'',msg:'',done:''}),
+    const cpv={open:cp.open,label:cp.open?'Cancel password change':'Change master password',toggle:()=>setCp({open:!cp.open,a:'',b:'',c:'',msg:'',done:''}),
       a:cp.a,b:cp.b,c:cp.c,onA:e=>setCp({a:e.target.value,msg:''}),onB:e=>setCp({b:e.target.value,msg:''}),onC:e=>setCp({c:e.target.value,msg:''}),
       hasMsg:!!cp.msg,msg:cp.msg,msgFg:cp.bad?'#B4232A':'#15803D',busy:cp.busy,hasDone:!!cp.done&&!cp.open,done:cp.done,
       submit:e=>{e.preventDefault();this.cpSubmit();}};
@@ -1635,6 +1655,12 @@ class Component extends DCLogic {
           teamOpts:TEAMS.map(t=>({value:t.id,label:t.emoji+' '+t.name})),team:E.team,onTeam:e=>this.setState({sqEd:{team:e.target.value,name:null,text:null,msg:'',bad:false}}),
           tname:E.name??T(E.team).name,onName:e=>setE({name:e.target.value,msg:''}),text:E.text??(SQ[E.team]||[]).join('\n'),onText:e=>setE({text:e.target.value,msg:''}),
           sqHasMsg:!!E.msg,sqMsg:E.msg,sqFg:E.bad?'#B4232A':'#15803D',saveSquad:()=>this.saveSquad(),
+          ...(()=>{const st=Object.values(d.matches).filter(m=>m.inns&&m.teamA&&m.teamB).sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
+            const sel=st.find(m=>m.id===S.msXi)||st.find(m=>m.id===d.liveId)||st[0];
+            return {xiAny:!!sel,xiNone:!sel,xiSel:sel?sel.id:'',onXiSel:e=>this.setState({msXi:e.target.value}),
+              xiOpts:st.map(m=>({value:m.id,label:m.id+' · '+T(m.teamA).name+' vs '+T(m.teamB).name+(m.status==='live'?' (live)':'')})),
+              xis:sel?[sel.teamA,sel.teamB].map(t=>{const x=XI(sel,t);return {title:T(t).emoji+' '+T(t).name,count:x.length,cntFg:x.length===11?'#15803D':'#B4232A',
+                chips:SQ[t].map(n=>{const on=x.includes(n);return {label:(on?'✓ ':'')+n,onClick:()=>this.toggleXI(sel.id,t,n),bg:on?'#FDF3DC':'#FFFFFF',fg:on?AMB:'#5A626D',bd:on?'#E8B04A':'#CBD0D7'};})};}):[]};})(),
           resetSquad:()=>this.ask('Put '+T(E.team).name+' back to the original 13 players and name?','Restore original',()=>{this.mut(dd=>{if(dd.squads) delete dd.squads[E.team];if(dd.teamNames) delete dd.teamNames[E.team];});setE({text:null,name:null,msg:'Restored.',bad:false});})};})(),
       hasView:!!vrec,noView:!vrec,v:vrec?this.view(vrec):{bat:{},bowl:{},crease:[]},viewOptions,viewSel:vid||'',
       onViewChange:e=>this.setState({viewId:e.target.value}),hasNext:!!nf,nextUp,
