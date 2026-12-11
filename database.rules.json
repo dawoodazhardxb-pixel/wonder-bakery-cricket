@@ -2,11 +2,15 @@
   "rules": {
     "wbct26": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'scorer@wonder-bakery-cricket.firebaseapp.com'"
+      ".write": "auth != null && (auth.token.email == 'scorer@wonder-bakery-cricket.firebaseapp.com' || auth.token.email == 'master@wonder-bakery-cricket.firebaseapp.com')"
     },
     "wbct26rev": {
       ".read": true,
-      ".write": "auth != null && auth.token.email == 'scorer@wonder-bakery-cricket.firebaseapp.com'"
+      ".write": "auth != null && (auth.token.email == 'scorer@wonder-bakery-cricket.firebaseapp.com' || auth.token.email == 'master@wonder-bakery-cricket.firebaseapp.com')"
+    },
+    "wbadmin": {
+      ".read": "auth != null && auth.token.email == 'master@wonder-bakery-cricket.firebaseapp.com'",
+      ".write": "auth != null && auth.token.email == 'master@wonder-bakery-cricket.firebaseapp.com'"
     }
   }
 }

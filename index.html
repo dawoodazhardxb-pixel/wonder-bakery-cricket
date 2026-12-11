@@ -88,6 +88,16 @@ a:hover{color:#6B4300}
       </select>
     </div>
 
+    <sc-if value="{{ v.hasClock }}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <sc-for list="{{ v.clock }}" as="k">
+          <div style="border-radius:12px;border:1px solid #D9DDE3;background:#FFFFFF;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A626D">{{ k.l }}</span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
     <div style="border-radius:14px;overflow:hidden;border:1px solid #D9DDE3;background:#FFFFFF">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:clamp(16px,3vw,28px)">
         <div style="display:flex;align-items:center;gap:14px;min-width:0">
@@ -428,7 +438,7 @@ a:hover{color:#6B4300}
     <div style="max-width:360px;width:100%;margin:8px auto;border-radius:16px;border:1px solid #D9DDE3;background:#FFFFFF;padding:26px;display:flex;flex-direction:column;align-items:center;gap:16px">
       <span style="color:#8F5A00">{{ ic.lockBig }}</span>
       <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
-        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase">Scorer Console</span>
+        <span style="font-family:'Barlow Condensed';font-weight:700;font-size:26px;text-transform:uppercase">{{ lockTitle }}</span>
         <span style="color:#5A626D;font-size:14px;text-align:center;line-height:1.45">{{ pw.sub }}</span>
       </div>
       <form onSubmit="{{ pw.submit }}" style="display:flex;flex-direction:column;gap:12px;width:100%">
@@ -460,7 +470,7 @@ a:hover{color:#6B4300}
           <option value="__new">+ New custom match</option>
         </select>
         <button onClick="{{ lock }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.lock }}Lock</button>
-        <button onClick="{{ openCp }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.key }}Change password</button>
+        <sc-if value="{{ isMaster }}"><button onClick="{{ openCp }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.key }}Change master password</button></sc-if>
       </div>
     </div>
 
@@ -493,6 +503,17 @@ a:hover{color:#6B4300}
         <div style="display:flex;flex-direction:column;gap:4px">
           <span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">{{ setup.title }}</span>
           <span style="font-family:'Barlow Condensed';font-weight:800;font-size:clamp(24px,4vw,34px);text-transform:uppercase;line-height:1.05">{{ setup.aName }} <span style="color:#8A919B">vs</span> {{ setup.bName }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:12px;background:#F8F9FA;border:1px solid #E3E6EA">
+          <span style="font-size:14px;color:#3D434B;line-height:1.45">Pick each team's Playing XI (11 of 13). Only these players can bat, bowl and field in this match.</span>
+          <sc-for list="{{ setup.xis }}" as="x">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A626D">{{ x.title }} <span style="color:{{ x.cntFg }}">· {{ x.count }}/11</span></span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ x.chips }}" as="c"><button onClick="{{ c.onClick }}" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:14px;cursor:pointer">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+          </sc-for>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
           <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5A626D">Toss won by</span>
@@ -568,6 +589,16 @@ a:hover{color:#6B4300}
         </div>
 
         <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:14px;display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ sm.hasClock }}">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <sc-for list="{{ sm.clock }}" as="k">
+          <div style="border-radius:12px;border:1px solid #D9DDE3;background:#FFFFFF;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A626D">{{ k.l }}</span>
+            <span style="font-family:'Barlow Condensed';font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
           <sc-if value="{{ needPlayers }}">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#FDF3DC;border:1px solid #E8C36E">
               <span style="color:#8F5A00;font-weight:700;font-size:14px">{{ needText }}</span>
@@ -642,6 +673,19 @@ a:hover{color:#6B4300}
         </button>
         <sc-if value="{{ fixOpen }}">
           <div style="padding:4px 16px 18px;display:flex;flex-direction:column;gap:20px;border-top:1px solid #E3E6EA">
+            <sc-if value="{{ fx.hasXi }}">
+              <div style="display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:10px;border:1px dashed #E8B04A">
+                <span style="font-size:13px;font-weight:700;color:#8F5A00">Master only · change the Playing XI</span>
+                <sc-for list="{{ fx.xis }}" as="x">
+                <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5A626D">{{ x.title }} <span style="color:{{ x.cntFg }}">· {{ x.count }}/11</span></span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ x.chips }}" as="c"><button onClick="{{ c.onClick }}" style="min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-weight:700;font-size:14px;cursor:pointer">{{ c.label }}</button></sc-for>
+            </div>
+          </div>
+                </sc-for>
+              </div>
+            </sc-if>
             <sc-if value="{{ fx.hasCrease }}">
               <div style="display:flex;flex-direction:column;gap:8px;padding-top:12px">
                 <span style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8F5A00">1 · Players on the field now</span>
@@ -722,7 +766,7 @@ a:hover{color:#6B4300}
         </div>
         <span style="font-size:13px;color:#5A626D;line-height:1.5">Scorer link for your own phone or laptop: {{ scorerUrl }}</span>
       </div>
-      <div id="cp-panel" style="border-top:1px solid #EDEFF2;padding-top:12px;display:flex;flex-direction:column;gap:10px">
+      <sc-if value="{{ isMaster }}"><div id="cp-panel" style="border-top:1px solid #EDEFF2;padding-top:12px;display:flex;flex-direction:column;gap:10px">
         <button onClick="{{ cp.toggle }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ic.key }}{{ cp.label }}</button>
         <sc-if value="{{ cp.open }}">
           <form onSubmit="{{ cp.submit }}" style="display:flex;flex-direction:column;gap:10px;max-width:420px">
@@ -735,9 +779,43 @@ a:hover{color:#6B4300}
         </sc-if>
         <sc-if value="{{ cp.hasDone }}"><span style="font-size:14px;font-weight:700;color:#15803D">{{ cp.done }}</span></sc-if>
       </div>
-      <button onClick="{{ resetAll }}" style="align-self:flex-start;padding:10px 14px;border-radius:8px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:13px;cursor:pointer">Reset all tournament data</button>
+      <button onClick="{{ resetAll }}" style="align-self:flex-start;padding:10px 14px;border-radius:8px;border:1px solid #F0C4C6;background:#FFFFFF;color:#B4232A;font-weight:700;font-size:13px;cursor:pointer">Reset all tournament data</button></sc-if>
     </div>
   </sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isMasterTab }}">
+<div data-screen-label="Master" style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+  <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">Scorer password</span>
+    <span style="font-size:14px;color:#3D434B;line-height:1.5">Only you can change it. Scorer phones are logged out and need the new password.</span>
+    <form onSubmit="{{ ms.submit }}" style="display:flex;flex-direction:column;gap:10px;max-width:420px">
+      <sc-if value="{{ ms.needCur }}"><label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Current scorer password (needed once)<input type="password" value="{{ ms.cur }}" onChange="{{ ms.onCur }}" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label></sc-if>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">New scorer password<input type="password" value="{{ ms.b }}" onChange="{{ ms.onB }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Confirm new scorer password<input type="password" value="{{ ms.c }}" onChange="{{ ms.onC }}" autoComplete="new-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+      <sc-if value="{{ ms.hasMsg }}"><span style="font-size:14px;font-weight:700;color:{{ ms.msgFg }}">{{ ms.msg }}</span></sc-if>
+      <button type="submit" disabled="{{ ms.busy }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Change scorer password</button>
+    </form>
+    <sc-if value="{{ ms.canShow }}">
+      <button onClick="{{ ms.toggleShow }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">{{ ms.showLabel }}</button>
+      <sc-if value="{{ ms.showing }}"><span style="font-size:18px;font-weight:700;padding:10px 12px;border-radius:8px;background:#F5F6F8;border:1px solid #E3E6EA;word-break:break-all;align-self:flex-start">{{ ms.val }}</span></sc-if>
+    </sc-if>
+  </div>
+  <div style="border-radius:14px;border:1px solid #D9DDE3;background:#FFFFFF;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px;text-transform:uppercase">Teams and players</span>
+    <span style="font-size:14px;color:#3D434B;line-height:1.5">One player per line. The first line is the captain, the second the vice-captain. Matches already played keep the names they were scored with.</span>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Team
+      <select value="{{ ms.team }}" onChange="{{ ms.onTeam }}" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"><sc-for list="{{ ms.teamOpts }}" as="o"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Team name<input value="{{ ms.tname }}" onChange="{{ ms.onName }}" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0"></label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Players<textarea value="{{ ms.text }}" onChange="{{ ms.onText }}" rows="14" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0;line-height:1.5;font-size:16px;resize:vertical"></textarea></label>
+    <sc-if value="{{ ms.sqHasMsg }}"><span style="font-size:14px;font-weight:700;color:{{ ms.sqFg }}">{{ ms.sqMsg }}</span></sc-if>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button onClick="{{ ms.saveSquad }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:none;background:#16191E;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer">Save team</button>
+      <button onClick="{{ ms.resetSquad }}" style="align-self:flex-start;padding:12px 16px;border-radius:8px;border:1px solid #CBD0D7;background:#FFFFFF;color:#16191E;font-weight:700;font-size:14px;cursor:pointer">Restore original</button>
+    </div>
+  </div>
+  <span style="font-size:13px;color:#5A626D;line-height:1.5">Your own master password, the Playing XI of a started match (Scorer › Fix mistakes) and Reset all tournament data are also master only.</span>
 </div>
 </sc-if>
 </main>
@@ -811,7 +889,7 @@ const TEAMS=[
 {id:'PL',name:'Packing Lions',emoji:'🦁',dept:'Packing'},
 {id:'BSK',name:'Bread Super Kings',emoji:'👑',dept:'Bread'},
 {id:'PP',name:'Pastry Panthers',emoji:'🐆',dept:'Pastry'},
-{id:'KFC',name:'Kitchen Fire Chen',emoji:'🔥',dept:'Kitchen'},
+{id:'KFC',name:'Fire Kitchen',emoji:'🔥',dept:'Kitchen'},
 {id:'QKR',name:'Quality Knight Riders',emoji:'⚔️',dept:'Quality'},
 {id:'WT',name:'Wonder Tigers',emoji:'🐯',dept:'Wonder'},
 {id:'VR',name:'Viennoiseries Raptors',emoji:'🦖',dept:'Viennoiserie'},
@@ -832,7 +910,6 @@ const FIX=[
 {id:'QF4',short:'QF4',title:'Quarter-Final · Match 4',day:1,a:{team:'VR'},b:{team:'LL'}},
 {id:'SF1',short:'SF1',title:'Semi-Final 1',day:2,a:{w:'QF1'},b:{w:'QF2'}},
 {id:'SF2',short:'SF2',title:'Semi-Final 2',day:2,a:{w:'QF3'},b:{w:'QF4'}},
-{id:'TP',short:'3RD',title:'Third-Place Playoff',day:2,a:{l:'SF1'},b:{l:'SF2'}},
 {id:'F',short:'FINAL',title:'Grand Final',day:2,a:{w:'SF1'},b:{w:'SF2'}}];
 const WHEN={1:'Saturday, 12 December 2026 · 2:00 PM',2:'Saturday, 19 December 2026 · 2:00 PM'};
 const BC={w:['#D92D35','#FFFFFF','#D92D35'],'4':['#2563EB','#FFFFFF','#2563EB'],'6':['#15803D','#FFFFFF','#15803D'],x:['#FDF3DC',AMB,'#E8C36E'],'0':['#EEF0F3',MUT,'#D9DDE3'],r:['#FFFFFF',TXT,'#AEB4BD']};
@@ -983,15 +1060,23 @@ function sessGet(k){try{return sessionStorage.getItem(k);}catch(e){return null;}
 function sessSet(k,v){try{if(v==null) sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+const SQ0=JSON.parse(JSON.stringify(SQ));TEAMS.forEach(t=>t.name0=t.name);
+function applyOverrides(d){
+  Object.keys(SQ0).forEach(k=>{const o=d.squads&&d.squads[k];SQ[k]=Array.isArray(o)&&o.length?o.slice():SQ0[k].slice();});
+  TEAMS.forEach(t=>{const n=d.teamNames&&d.teamNames[t.id];t.name=n&&String(n).trim()?String(n).trim():t.name0;});
+}
+function XI(m,team){const x=m&&m.xi&&m.xi[team];return Array.isArray(x)&&x.length?x:(SQ[team]||[]);}
+function lastXI(d,team){let best=null,ts=-1;Object.values(d.matches||{}).forEach(m=>{const x=m.xi&&m.xi[team];if(x&&(m.createdAt||0)>ts){ts=m.createdAt||0;best=x;}});return best&&best.every(n=>(SQ[team]||[]).includes(n))?best.slice():null;}
+function dur(ms){if(!(ms>0)) return '0m';const m=Math.floor(ms/60000),h=Math.floor(m/60);return (h?h+'h ':'')+String(m%60).padStart(h?2:1,'0')+'m';}
 function getTok(){try{return JSON.parse(localStorage.getItem('wbct26_tok')||'null');}catch(e){return null;}}
 function setTok(t){try{if(t) localStorage.setItem('wbct26_tok',JSON.stringify(t));else localStorage.removeItem('wbct26_tok');}catch(e){}}
 function takeUi(){try{const u=JSON.parse(sessGet('wbct26_ui')||'null');sessSet('wbct26_ui',null);return u&&Date.now()-u.at<60000?u:null;}catch(e){return null;}}
 
 class Component extends DCLogic {
   ui=takeUi()||{};
-  state=(()=>{const d=load(),u=this.ui;return {data:d,tab:lsGet('wbct26_tab')||'live',unlocked:!!getTok(),email:(getTok()||{}).email||CFG.email||'',copied:false,pwA:'',pwB:'',pwShow:false,pwErr:'',pwBusy:false,
-    selId:u.selId??null,viewId:u.viewId??null,showFull:!!u.showFull,modal:null,pick:{},wk:{},su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''},customA:'PL',customB:'BSK',manual:false,fixOpen:!!u.fixOpen,fixToss:null,fixDec:null,
-    pub:CFG.db?'connecting':'off',dirty:false,canEdit:false,forceScorer:location.hash==='#scorer'||!!getTok(),ask:null,rs:{open:false,pw:'',err:'',busy:false},
+  state=(()=>{const d=load(),u=this.ui;return {data:d,tab:lsGet('wbct26_tab')||'live',unlocked:!!getTok(),email:(getTok()||{}).email||(location.hash==='#master'?(lsGet('wbct26_memail')||''):CFG.email)||'',now:Date.now(),sp:{cur:'',b:'',c:'',msg:'',bad:false,busy:false,known:null,show:false,val:''},sqEd:{team:'PL',name:null,text:null,msg:'',bad:false},copied:false,pwA:'',pwB:'',pwShow:false,pwErr:'',pwBusy:false,
+    selId:u.selId??null,viewId:u.viewId??null,showFull:!!u.showFull,modal:null,pick:{},wk:{},su:{tossW:null,tossD:'bat',st:'',ns:'',bw:'',xa:null,xb:null},customA:'PL',customB:'BSK',manual:false,fixOpen:!!u.fixOpen,fixToss:null,fixDec:null,
+    pub:CFG.db?'connecting':'off',dirty:false,canEdit:false,forceScorer:location.hash==='#scorer'||location.hash==='#master'||!!getTok(),ask:null,rs:{open:false,pw:'',err:'',busy:false},
     cp:{open:false,a:'',b:'',c:'',msg:'',bad:false,busy:false,done:''},icons:!!window.lucide,redo:{}};})();
   componentDidMount(){
     this.onStorage=e=>{if(e.key===K) this.setState({data:load()});};
@@ -1000,14 +1085,15 @@ class Component extends DCLogic {
     window.addEventListener('pagehide',this.saveUi);window.addEventListener('beforeunload',this.saveUi);
     if(this.ui.y){const y=this.ui.y;[60,400,1200].forEach(t=>setTimeout(()=>window.scrollTo(0,y),t));}
     if(!window.lucide){this.iv=setInterval(()=>{if(window.lucide){clearInterval(this.iv);this.setState({icons:true});}},200);}
-    this.onHash=()=>{if(location.hash==='#scorer') this.setState({forceScorer:true,tab:'scorer'});};
+    this.clock=setInterval(()=>this.setState({now:Date.now()}),15000);
+    this.onHash=()=>{if(location.hash==='#scorer'||location.hash==='#master') this.setState({forceScorer:true,tab:'scorer'});};
     window.addEventListener('hashchange',this.onHash);
-    if(location.hash==='#scorer') this.setState({tab:'scorer'});
+    if(location.hash==='#scorer'||location.hash==='#master') this.setState({tab:'scorer'});
     this.onOnline=()=>{if(this.state.dirty) this.schedulePublish(200);this.listen();};
     window.addEventListener('online',this.onOnline);
     this.listen();
   }
-  componentWillUnmount(){window.removeEventListener('storage',this.onStorage);window.removeEventListener('pagehide',this.saveUi);window.removeEventListener('beforeunload',this.saveUi);clearInterval(this.iv);clearTimeout(this.pt);clearInterval(this.poll);window.removeEventListener('online',this.onOnline);window.removeEventListener('hashchange',this.onHash);}
+  componentWillUnmount(){window.removeEventListener('storage',this.onStorage);window.removeEventListener('pagehide',this.saveUi);window.removeEventListener('beforeunload',this.saveUi);clearInterval(this.iv);clearTimeout(this.pt);clearInterval(this.poll);clearInterval(this.clock);window.removeEventListener('online',this.onOnline);window.removeEventListener('hashchange',this.onHash);}
   url(q){return CFG.db+'/wbct26.json'+(q||'');}
   listen(){
     if(!CFG.db) return;
@@ -1054,11 +1140,12 @@ class Component extends DCLogic {
     }catch(e){this.busyPub=false;this.setState({pub:'error'});this.pt=setTimeout(()=>this.doPublish(),5000);}
   }
   ask(text,yes,fn){this.setState({ask:{text,yes,fn}});}
-  async signIn(email,pw){
+  async signIn(email,pw){const t=await this.signInRaw(email,pw);setTok(t);return t;}
+  async signInRaw(email,pw){
     const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+encodeURIComponent(CFG.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw,returnSecureToken:true})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok){const m=(j.error&&j.error.message)||'';const e=new Error(m);e.auth=/INVALID|PASSWORD|EMAIL_NOT_FOUND|USER_DISABLED|MISSING_PASSWORD/.test(m);e.many=/TOO_MANY/.test(m);throw e;}
-    const t={id:j.idToken,rt:j.refreshToken,exp:Date.now()+Number(j.expiresIn||3600)*1000,email};setTok(t);return t;
+    return {id:j.idToken,rt:j.refreshToken,exp:Date.now()+Number(j.expiresIn||3600)*1000,email};
   }
   async pwSubmit(){
     const S=this.state,a=S.pwA,email=(S.email||'').trim();
@@ -1066,9 +1153,40 @@ class Component extends DCLogic {
     if(!email) return this.setState({pwErr:'Type the scorer email.'});
     if(!a) return this.setState({pwErr:'Type the password.'});
     this.setState({pwBusy:true,pwErr:''});
-    try{await this.signIn(email,a);this.setState({unlocked:true,forceScorer:true,pwBusy:false,pwA:'',pwB:'',pwErr:'',pwShow:false});this.pull();if(this.state.dirty) this.schedulePublish(200);}
+    try{await this.signIn(email,a);if(email!==CFG.email) lsSet('wbct26_memail',email);this.setState({unlocked:true,forceScorer:true,pwBusy:false,pwA:'',pwB:'',pwErr:'',pwShow:false});this.pull();if(this.state.dirty) this.schedulePublish(200);}
     catch(e){this.setState({pwBusy:false,pwA:'',pwErr:e.many?'Too many tries. Wait a few minutes and try again.':e.auth?'Wrong email or password. Try again.':'Could not reach the login server. Check the internet connection.'});}
   }
+  isMaster(){const t=getTok();return !!(this.state.unlocked&&t&&t.email&&t.email!==CFG.email);}
+  async adminGet(){const id=await this.token();const r=await fetch(CFG.db+'/wbadmin/scorerPw.json?auth='+encodeURIComponent(id),{cache:'no-store'});if(!r.ok) throw new Error('admin');return r.json();}
+  async loadSp(){try{const v=await this.adminGet();this.setState({sp:Object.assign({},this.state.sp,{known:!!v,val:v||''})});}catch(e){this.setState({sp:Object.assign({},this.state.sp,{known:false,msg:'Could not read the master settings. Check the database rules.',bad:true})});}}
+  async spSubmit(){
+    const sp=this.state.sp,set=o=>this.setState({sp:Object.assign({},this.state.sp,o)});
+    if(sp.b.length<8) return set({msg:'Use at least 8 characters.',bad:true});
+    if(sp.b!==sp.c) return set({msg:'The new passwords do not match.',bad:true});
+    set({busy:true,msg:''});
+    try{
+      let cur=sp.known?sp.val:sp.cur;
+      if(!cur) return set({busy:false,msg:'Type the current scorer password once.',bad:true});
+      let st;try{st=await this.signInRaw(CFG.email,cur);}catch(e){return set({busy:false,known:false,cur:'',msg:e.auth?'The current scorer password is wrong. Type the one in use now.':'Could not reach the login server.',bad:true});}
+      const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:update?key='+encodeURIComponent(CFG.apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:st.id,password:sp.b,returnSecureToken:false})});
+      if(!r.ok) return set({busy:false,msg:'Could not change the scorer password.',bad:true});
+      const id=await this.token();
+      const w=await fetch(CFG.db+'/wbadmin/scorerPw.json?auth='+encodeURIComponent(id),{method:'PUT',body:JSON.stringify(sp.b)});
+      this.setState({sp:{cur:'',b:'',c:'',busy:false,known:w.ok,val:w.ok?sp.b:'',show:false,bad:!w.ok,msg:w.ok?'Scorer password changed. Scorer devices will need the new password.':'Password changed, but it could not be saved for next time.'}});
+    }catch(e){set({busy:false,msg:'Something went wrong. Try again.',bad:true});}
+  }
+  saveSquad(){
+    const E=this.state.sqEd,team=E.team,lines=String(E.text??SQ[team].join('\n')).split('\n').map(x=>x.trim()).filter(Boolean),set=o=>this.setState({sqEd:Object.assign({},this.state.sqEd,o)});
+    if(lines.length<11) return set({msg:'Enter at least 11 players, one per line.',bad:true});
+    if(new Set(lines.map(x=>x.toLowerCase())).size!==lines.length) return set({msg:'Two players have the same name. Make each name different.',bad:true});
+    const nm=String(E.name??T(team).name).trim();
+    this.mut(d=>{d.squads=d.squads||{};d.squads[team]=lines;d.teamNames=d.teamNames||{};if(nm) d.teamNames[team]=nm;});
+    set({msg:'Saved. Everyone sees the new squad.',bad:false,text:null,name:null});
+  }
+  toggleXI(id,team,n){
+    this.mut(d=>{const m=d.matches[id];if(!m) return;m.xi=m.xi||{};const x=(m.xi[team]||SQ[team].slice(0,11)).slice(),i=x.indexOf(n);if(i>=0) x.splice(i,1);else x.push(n);m.xi[team]=SQ[team].filter(p=>x.includes(p)).concat(x.filter(p=>!SQ[team].includes(p)));});
+  }
+  setupXI(a,b){const su=this.state.su,d=this.state.data;return [su.xa||lastXI(d,a)||SQ[a].slice(0,11),su.xb||lastXI(d,b)||SQ[b].slice(0,11)];}
   async rsSubmit(){
     const rs=this.state.rs,t=getTok(),set=o=>this.setState({rs:Object.assign({},this.state.rs,o)});
     if(!t) return set({err:'Log in again first.'});
@@ -1135,7 +1253,7 @@ class Component extends DCLogic {
     const id=this.sel(),m=this.state.data.matches[id];if(!m) return;
     this.ask('Restart this match? All balls, toss and players for this match will be cleared.','Restart match',()=>{
     this.mut(d=>{const x=d.matches[id];if(x.custom) d.matches[id]={id,teamA:x.teamA,teamB:x.teamB,label:x.label,custom:true,status:'setup'};else delete d.matches[id];if(d.liveId===id) d.liveId=null;});
-    this.setState({redo:Object.assign({},this.state.redo,{[id]:[]}),modal:null,su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''}});});
+    this.setState({redo:Object.assign({},this.state.redo,{[id]:[]}),modal:null,su:{tossW:null,tossD:'bat',st:'',ns:'',bw:'',xa:null,xb:null}});});
   }
   abandon(){
     const id=this.sel();
@@ -1199,15 +1317,16 @@ class Component extends DCLogic {
   start(){
     const id=this.sel(),S=this.state,su=S.su,[a,b]=fixTeams(S.data,id);
     if(!a||!b||![a,b].includes(su.tossW)||!su.st||!su.ns||!su.bw||su.st===su.ns) return;
+    const [xa,xb]=this.setupXI(a,b);if(xa.length!==11||xb.length!==11) return;
     const other=su.tossW===a?b:a,bf=su.tossD==='bat'?su.tossW:other,bs=bf===a?b:a;
     this.mut(d=>{
       const old=d.matches[id]||{};
-      d.matches[id]={id,teamA:a,teamB:b,label:old.label||'',custom:!!old.custom,toss:{winner:su.tossW,decision:su.tossD},
+      d.matches[id]={id,teamA:a,teamB:b,label:old.label||'',custom:!!old.custom,toss:{winner:su.tossW,decision:su.tossD},xi:{[a]:xa,[b]:xb},
         inns:[{bat:bf,bowl:bs,balls:[],bowler:su.bw,st:su.st,ns:su.ns,order:[su.st,su.ns]},{bat:bs,bowl:bf,balls:[],bowler:'',st:'',ns:'',order:[]}],
         cur:0,status:'live',winner:'',result:'',createdAt:Date.now()};
       d.liveId=id;
     });
-    this.setState({su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''},viewId:null});
+    this.setState({su:{tossW:null,tossD:'bat',st:'',ns:'',bw:'',xa:null,xb:null},viewId:null});
   }
   reopen(){
     const id=this.sel(),MB=this.MB();
@@ -1273,7 +1392,9 @@ class Component extends DCLogic {
     const f=fixOf(m.id),dateTs=m.startAt||m.createdAt;
     const meta=[dateTs?fD(dateTs):(f?WHEN[f.day].split(' · ')[0]:''),m.startAt?'First ball '+fT(m.startAt):'Not started'].filter(Boolean).join(' · ');
     const times=[{l:'First ball',v:fT(m.inns[0].startAt)},{l:'1st innings ended',v:fT(m.inns[0].endAt)},{l:'2nd innings started',v:fT(m.inns[1].startAt)},{l:m.status==='done'?'Match ended':'2nd innings ended',v:fT(m.endAt||m.inns[1].endAt)}].filter(x=>x.v);
-    return {title:title(m),meta,bat,bowl,score:s.runs+'/'+s.w,overs:s.oversTxt,strip,ticker,thisOver,noThisOver:!thisOver.length,
+    const now=this.state.now,fin=m.status==='done'||m.status==='abandoned'||m.status==='result',endT=m.endAt||m.inns[1].endAt;
+    const clock=m.startAt?[{l:'Match started',v:fT(m.startAt)},fin&&endT?{l:'Match ended',v:fT(endT)}:{l:'Time now',v:fT(now)},{l:fin&&endT?'Match length':'Time elapsed',v:dur((fin&&endT?endT:now)-m.startAt)}]:[];
+    return {clock,hasClock:clock.length>0,title:title(m),meta,bat,bowl,score:s.runs+'/'+s.w,overs:s.oversTxt,strip,ticker,thisOver,noThisOver:!thisOver.length,
       overNo:last?'Over '+last.n:'Over 1',overRuns:last?pl(last.runs,'run'):'',
       crease,part:s.pR+' ('+s.pB+')',lastOut:lb?'Last out: '+lb.name+' '+lb.r+' ('+lb.b+')':'',
       bowler:fmtB(bs,inn.bowler),bowlers:s.bowlers.map(b=>fmtB(b,inn.bowler)),noBowlers:!s.bowlers.length,
@@ -1284,11 +1405,11 @@ class Component extends DCLogic {
   full(m){
     return [0,1].filter(i=>played(m,i)).map(i=>{
       const inn=m.inns[i],s=stats(inn),t=T(inn.bat),names=s.batters.map(b=>b.name);
-      const dnb=(SQ[inn.bat]||[]).filter(n=>!names.includes(n));
+      const dnb=XI(m,inn.bat).filter(n=>!names.includes(n));
       return {label:i?'2nd innings':'1st innings',emoji:t.emoji,name:t.name,score:s.runs+'/'+s.w,overs:'('+s.oversTxt+' ov)',rr:s.crr,exT:s.exT,
         exText:'wd '+s.ex.wd+', nb '+s.ex.nb+', b '+s.ex.b+', lb '+s.ex.lb,
         batters:s.batters.map(b=>({name:b.name,how:b.how,r:b.r,b:b.b,f4:b.f4,s6:b.s6,sr:b.b?(b.r*100/b.b).toFixed(1):'0.0'})),
-        dnb:dnb.join(', '),hasDnb:dnb.length>0&&dnb.length<13,
+        dnb:dnb.join(', '),hasDnb:dnb.length>0&&names.length>0,
         fow:s.fow.map(f=>({t:f.score+'-'+f.n,sub:f.who+', '+f.over+' ov'})),noFow:!s.fow.length,
         bowlers:s.bowlers.map(b=>fmtB(b,null)),
         times:[inn.startAt?'Started '+fT(inn.startAt):'',inn.endAt?'Ended '+fT(inn.endAt):''].filter(Boolean).join(' · ')};
@@ -1296,12 +1417,14 @@ class Component extends DCLogic {
   }
   renderVals(){
     const S=this.state,d=S.data,MB=this.MB();
+    applyOverrides(d);const isM=this.isMaster();
     const ic={};for(const k in ICONS) ic[k]=mkIcon(ICONS[k],18);
     ic.lockBig=mkIcon('Lock',30);ic.trophyBig=mkIcon('Trophy',34);ic.ball=mkIcon('CircleDot',15);
     const setTab=k=>{lsSet('wbct26_tab',k);this.setState({tab:k});};
-    const scorerOK=S.forceScorer,tab=S.tab==='scorer'&&!scorerOK?'live':S.tab;
+    const scorerOK=S.forceScorer,tab=(S.tab==='scorer'&&!scorerOK)||(S.tab==='master'&&!this.isMaster())?'live':S.tab;
     const tabDefs=[['live','Live','Radio'],['fix','Bracket','Trophy'],['teams','Teams','Users'],['awards','Awards','Award'],['rules','Rules & Info','BookOpen']];
     if(scorerOK) tabDefs.push(['scorer','Scorer','KeyRound']);
+    if(isM) tabDefs.push(['master','Master','ShieldCheck']);
     const tabs=tabDefs.map(([k,l,i])=>({label:l,icon:mkIcon(i,16),onClick:()=>setTab(k),bg:tab===k?GOLD:'transparent',fg:tab===k?TXT:MUT}));
     const liveDot=React.createElement('span',{style:{width:8,height:8,borderRadius:4,background:'#D92D35',animation:'wbpulse 1.4s infinite'}});
     const chip=(label,on,fn,dis)=>({label,onClick:dis?()=>{}:fn,bg:dis?'#F1F2F4':on?'#FDF3DC':'#FFFFFF',fg:dis?'#A9AEB6':on?AMB:TXT,bd:dis?'#E3E6EA':on?'#E8B04A':'#CBD0D7',cursor:dis?'not-allowed':'pointer'});
@@ -1331,7 +1454,7 @@ class Component extends DCLogic {
     };
     const cols=[{title:'Quarter-Finals',sub:'Match Day 1 · Sat 12 Dec',cards:['QF1','QF2','QF3','QF4'].map(i=>card(i,true))},
       {title:'Semi-Finals',sub:'Match Day 2 · Sat 19 Dec',cards:['SF1','SF2'].map(i=>card(i,true))},
-      {title:'Finals',sub:'Match Day 2 · Sat 19 Dec',cards:['F','TP'].map(i=>card(i,false))}];
+      {title:'Final',sub:'Match Day 2 · Sat 19 Dec',cards:['F'].map(i=>card(i,false))}];
 
     // awards
     const all={},motms=[];
@@ -1362,19 +1485,23 @@ class Component extends DCLogic {
     const anyBalls=!!(srec&&srec.inns&&(srec.inns[0].balls.length||srec.inns[1].balls.length)),redoN=(S.redo[selVal]||[]).length;
     const su=S.su,setSu=o=>this.setState({su:Object.assign({},su,o)});
     const pick=on=>({bg:on?'#FDF3DC':'#FFFFFF',fg:on?AMB:TXT,bd:on?'#E8B04A':'#CBD0D7'});
-    let setup={toss:[],dec:[],selects:[]};
+    let setup={toss:[],dec:[],selects:[],xis:[]};
     if(modeSetup){
       const [a,b]=fixTeams(d,selVal),f=fixOf(selVal);
       if(a&&b){
+        const [xa,xb]=this.setupXI(a,b),xiOf=t=>t===a?xa:xb;
+        const xiGroup=(t,x,key)=>({title:T(t).emoji+' '+T(t).name+' · Playing XI',count:x.length,cntFg:x.length===11?'#15803D':'#B4232A',
+          chips:SQ[t].map(n=>{const on=x.includes(n);return {label:(on?'✓ ':'')+n,onClick:()=>{const y=on?x.filter(p=>p!==n):x.concat(n);setSu({[key]:SQ[t].filter(p=>y.includes(p)),st:'',ns:'',bw:''});},bg:on?'#FDF3DC':'#FFFFFF',fg:on?AMB:'#5A626D',bd:on?'#E8B04A':'#CBD0D7'};})});
         const tw=[a,b].includes(su.tossW)?su.tossW:null,bf=tw?(su.tossD==='bat'?tw:(tw===a?b:a)):null,bs=bf?(bf===a?b:a):null;
-        const ok=tw&&su.st&&su.ns&&su.bw&&su.st!==su.ns;
+        const ok=tw&&su.st&&su.ns&&su.bw&&su.st!==su.ns&&xa.length===11&&xb.length===11;
         setup={title:f?f.title:'Custom Match',aName:T(a).emoji+' '+T(a).name,bName:T(b).emoji+' '+T(b).name,
+          xis:[xiGroup(a,xa,'xa'),xiGroup(b,xb,'xb')],
           toss:[a,b].map(t=>Object.assign({label:T(t).emoji+'  '+T(t).name,onClick:()=>setSu({tossW:t,st:'',ns:'',bw:''})},pick(tw===t))),
           dec:[['bat','Bat first'],['bowl','Bowl first']].map(([k,l])=>Object.assign({label:l,onClick:()=>setSu({tossD:k,st:'',ns:'',bw:''})},pick(su.tossD===k))),
           ready:!!tw,
-          selects:tw?[{label:'Striker · '+T(bf).name,value:su.st,options:SQ[bf],onChange:e=>setSu({st:e.target.value})},
-            {label:'Non-striker · '+T(bf).name,value:su.ns,options:SQ[bf].filter(n=>n!==su.st),onChange:e=>setSu({ns:e.target.value})},
-            {label:'Opening bowler · '+T(bs).name,value:su.bw,options:SQ[bs],onChange:e=>setSu({bw:e.target.value})}]:[],
+          selects:tw?[{label:'Striker · '+T(bf).name,value:su.st,options:xiOf(bf),onChange:e=>setSu({st:e.target.value})},
+            {label:'Non-striker · '+T(bf).name,value:su.ns,options:xiOf(bf).filter(n=>n!==su.st),onChange:e=>setSu({ns:e.target.value})},
+            {label:'Opening bowler · '+T(bs).name,value:su.bw,options:xiOf(bs),onChange:e=>setSu({bw:e.target.value})}]:[],
           cantStart:!ok,startBg:ok?GOLD:'#E3E6EA',startFg:ok?TXT:'#8A919B'};
       }
     }
@@ -1395,14 +1522,14 @@ class Component extends DCLogic {
     }
 
     // fix panel
-    let fx={crease:[],toss:[],dec:[],rename:[],logs:[]};
+    let fx={crease:[],toss:[],dec:[],rename:[],logs:[],xis:[],hasXi:false};
     if(srec&&srec.inns){
       const ft=S.fixToss||srec.toss.winner,fd=S.fixDec||srec.toss.decision;
       fx.hasCrease=srec.status!=='done';
       if(cinn) fx.crease=[
-        {label:'Striker',value:cinn.st,options:SQ[cinn.bat],onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.st=v;if(v&&!inn.order.includes(v)) inn.order.push(v);});}},
-        {label:'Non-striker',value:cinn.ns,options:SQ[cinn.bat],onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.ns=v;if(v&&!inn.order.includes(v)) inn.order.push(v);});}},
-        {label:'Bowler',value:cinn.bowler,options:SQ[cinn.bowl],onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.bowler=v;});}}];
+        {label:'Striker',value:cinn.st,options:XI(srec,cinn.bat),onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.st=v;if(v&&!inn.order.includes(v)) inn.order.push(v);});}},
+        {label:'Non-striker',value:cinn.ns,options:XI(srec,cinn.bat),onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.ns=v;if(v&&!inn.order.includes(v)) inn.order.push(v);});}},
+        {label:'Bowler',value:cinn.bowler,options:XI(srec,cinn.bowl),onChange:e=>{const v=e.target.value;this.editInn(inn=>{inn.bowler=v;});}}];
       fx.toss=[srec.teamA,srec.teamB].map(t=>Object.assign({label:'Toss: '+T(t).name,onClick:()=>this.setState({fixToss:t})},pick(ft===t)));
       fx.dec=[['bat','Chose to bat'],['bowl','Chose to bowl']].map(([k,l])=>Object.assign({label:l,onClick:()=>this.setState({fixDec:k})},pick(fd===k)));
       fx.tossNow='Currently: '+T(srec.inns[0].bat).name+' batting first.';
@@ -1410,8 +1537,8 @@ class Component extends DCLogic {
         const inn=srec.inns[i];if(!played(srec,i)) return;const s=stats(inn);
         const row=(side,n,squad)=>({name:n,flag:squad.includes(n)?'':'not in squad',options:squad.includes(n)?squad:[n].concat(squad),onChange:e=>this.rename(i,side,n,e.target.value)});
         const batN=s.batters.map(b=>b.name),bowlN=[...new Set(s.bowlers.map(b=>b.name).concat(s.fielders.map(f=>f.name)))];
-        if(batN.length) fx.rename.push({title:(i?'2nd':'1st')+' innings · '+T(inn.bat).name+' batters',rows:batN.map(n=>row('bat',n,SQ[inn.bat]||[]))});
-        if(bowlN.length) fx.rename.push({title:(i?'2nd':'1st')+' innings · '+T(inn.bowl).name+' bowlers & fielders',rows:bowlN.map(n=>row('bowl',n,SQ[inn.bowl]||[]))});
+        if(batN.length) fx.rename.push({title:(i?'2nd':'1st')+' innings · '+T(inn.bat).name+' batters',rows:batN.map(n=>row('bat',n,XI(srec,inn.bat)||[]))});
+        if(bowlN.length) fx.rename.push({title:(i?'2nd':'1st')+' innings · '+T(inn.bowl).name+' bowlers & fielders',rows:bowlN.map(n=>row('bowl',n,XI(srec,inn.bowl)||[]))});
         if(inn.balls.length){
           const ovl=[];let legal=0;
           inn.balls.forEach((b,idx)=>{const oi=Math.floor(legal/6);if(!ovl[oi]) ovl[oi]={label:'Over '+(oi+1)+' · '+b.bw,balls:[]};const l=lab(b),c=BC[l.k];ovl[oi].balls.push({t:l.t,bg:c[0],fg:c[1],bd:c[2],onClick:()=>this.delBall(i,idx)});if(b.t!=='wd'&&b.t!=='nb') legal++;});
@@ -1419,6 +1546,9 @@ class Component extends DCLogic {
         }
       });
       fx.noRename=!fx.rename.length;
+      fx.hasXi=this.isMaster();
+      fx.xis=fx.hasXi?[srec.teamA,srec.teamB].map(t=>{const x=XI(srec,t);return {title:T(t).emoji+' '+T(t).name+' · Playing XI',count:x.length,cntFg:x.length===11?'#15803D':'#B4232A',
+        chips:SQ[t].map(n=>{const on=x.includes(n);return {label:(on?'✓ ':'')+n,onClick:()=>this.toggleXI(srec.id,t,n),bg:on?'#FDF3DC':'#FFFFFF',fg:on?AMB:'#5A626D',bd:on?'#E8B04A':'#CBD0D7'};})};}):[];
     }
 
     // modal
@@ -1434,8 +1564,8 @@ class Component extends DCLogic {
       const g=[{title:fh?'How out · free hit: run out only':'How out',chips:WTYPES.map(t=>chip(t,wk.type===t,()=>setW({type:t}),fh&&t!=='Run Out'))}];
       if(ro){g.push({title:'Who is out',chips:[cinn.st,cinn.ns].filter(Boolean).map(n=>chip(n+(n===cinn.st?' (striker)':''),(wk.out||cinn.st)===n,()=>setW({out:n})))});
         g.push({title:'Runs completed',chips:[0,1,2,3].map(n=>chip(String(n),(wk.runs||0)===n,()=>setW({runs:n})))});}
-      if(['Caught','Stumped','Run Out'].includes(wk.type)) g.push({title:'Fielder (optional)',chips:(SQ[cinn.bowl]||[]).map(n=>chip(n,wk.fld===n,()=>setW({fld:wk.fld===n?null:n})))});
-      if(!lastW) g.push({title:'New batter',chips:(SQ[cinn.bat]||[]).filter(n=>!cinn.order.includes(n)).map(n=>chip(n,wk.nb===n,()=>setW({nb:n})))});
+      if(['Caught','Stumped','Run Out'].includes(wk.type)) g.push({title:'Fielder (optional)',chips:(XI(srec,cinn.bowl)||[]).map(n=>chip(n,wk.fld===n,()=>setW({fld:wk.fld===n?null:n})))});
+      if(!lastW) g.push({title:'New batter',chips:(XI(srec,cinn.bat)||[]).filter(n=>!cinn.order.includes(n)).map(n=>chip(n,wk.nb===n,()=>setW({nb:n})))});
       const ok=wk.type&&(lastW||wk.nb)&&(!fh||ro);
       M={title:fh?'Wicket on a free hit':'Wicket',sub:cinn.st+' on strike · '+cinn.bowler+' bowling'+(fh?' · only a run out counts':''),groups:g,showCta:true,cta:'Confirm wicket',cant:!ok,ctaBg:ok?'#D92D35':'#E3E6EA',ctaFg:ok?'#FFFFFF':'#8A919B',onConfirm:()=>this.confirmWicket(lastW)};
     }
@@ -1446,12 +1576,12 @@ class Component extends DCLogic {
     }
     else if((mk==='bowler'||mk==='change')&&cinn){
       const s=stats(cinn),last=s.overs[s.overs.length-1],prevB=mk==='bowler'?cinn.bowler:null,p=S.pick;
-      const chips=(SQ[cinn.bowl]||[]).map(n=>{const b=s.bowlers.find(x=>x.name===n);return chip(n+(b?' · '+ovs(b.balls):''),p.bw===n,()=>this.setState({pick:{bw:n}}),n===prevB);});
+      const chips=(XI(srec,cinn.bowl)||[]).map(n=>{const b=s.bowlers.find(x=>x.name===n);return chip(n+(b?' · '+ovs(b.balls):''),p.bw===n,()=>this.setState({pick:{bw:n}}),n===prevB);});
       M={title:mk==='bowler'?'End of over '+(last?last.n:''):'Change bowler',sub:mk==='bowler'?prevB+' finished the over. Choose the next bowler.':'Choose the bowler for this over.',groups:[{title:T(cinn.bowl).name+' bowlers',chips}],showCta:true,cta:'Confirm bowler',cant:!p.bw,ctaBg:p.bw?GOLD:'#E3E6EA',ctaFg:p.bw?TXT:'#8A919B',onConfirm:()=>this.confirmBowler()};
     }
     else if(mk==='break'&&srec&&srec.inns){
       const i1=srec.inns[1],s0=stats(srec.inns[0]),p=S.pick,setP=o=>this.setState({pick:Object.assign({},p,o)});
-      const bsq=SQ[i1.bat]||[],wsq=SQ[i1.bowl]||[],ok=p.st&&p.ns&&p.bw&&p.st!==p.ns;
+      const bsq=XI(srec,i1.bat)||[],wsq=XI(srec,i1.bowl)||[],ok=p.st&&p.ns&&p.bw&&p.st!==p.ns;
       M={title:'Innings break',sub:T(srec.inns[0].bat).name+' scored '+s0.runs+'/'+s0.w+' ('+s0.oversTxt+'). '+T(i1.bat).name+' need '+(s0.runs+1)+' to win.',
         groups:[{title:'Striker · '+T(i1.bat).name,chips:bsq.map(n=>chip(n,p.st===n,()=>setP({st:n}),n===p.ns))},
           {title:'Non-striker',chips:bsq.map(n=>chip(n,p.ns===n,()=>setP({ns:n}),n===p.st))},
@@ -1489,7 +1619,17 @@ class Component extends DCLogic {
 
     return {
       ic,tabs,liveDot,maxOv:MB/6,
-      isLive:tab==='live',isFix:tab==='fix',isTeams:tab==='teams',isAwards:tab==='awards',isRules:tab==='rules',isScorer:tab==='scorer',
+      isLive:tab==='live',isFix:tab==='fix',isTeams:tab==='teams',isAwards:tab==='awards',isRules:tab==='rules',isScorer:tab==='scorer',isMaster:isM,isMasterTab:tab==='master'&&isM,
+      lockTitle:location.hash==='#master'?'Master login':'Scorer Console',
+      ms:(()=>{const sp=S.sp,setSp=o=>this.setState({sp:Object.assign({},S.sp,o)}),E=S.sqEd,setE=o=>this.setState({sqEd:Object.assign({},S.sqEd,o)});
+        if(isM&&tab==='master'&&sp.known===null&&!this.spLoading){this.spLoading=true;setTimeout(()=>this.loadSp().finally(()=>{this.spLoading=false;}),0);}
+        return {needCur:sp.known===false,cur:sp.cur,b:sp.b,c:sp.c,onCur:e=>setSp({cur:e.target.value,msg:''}),onB:e=>setSp({b:e.target.value,msg:''}),onC:e=>setSp({c:e.target.value,msg:''}),
+          hasMsg:!!sp.msg,msg:sp.msg,msgFg:sp.bad?'#B4232A':'#15803D',busy:sp.busy,submit:e=>{e.preventDefault();this.spSubmit();},
+          canShow:!!sp.known,showLabel:sp.show?'Hide scorer password':'Show scorer password',toggleShow:()=>setSp({show:!sp.show}),showing:!!(sp.show&&sp.val),val:sp.val,
+          teamOpts:TEAMS.map(t=>({value:t.id,label:t.emoji+' '+t.name})),team:E.team,onTeam:e=>this.setState({sqEd:{team:e.target.value,name:null,text:null,msg:'',bad:false}}),
+          tname:E.name??T(E.team).name,onName:e=>setE({name:e.target.value,msg:''}),text:E.text??(SQ[E.team]||[]).join('\n'),onText:e=>setE({text:e.target.value,msg:''}),
+          sqHasMsg:!!E.msg,sqMsg:E.msg,sqFg:E.bad?'#B4232A':'#15803D',saveSquad:()=>this.saveSquad(),
+          resetSquad:()=>this.ask('Put '+T(E.team).name+' back to the original 13 players and name?','Restore original',()=>{this.mut(dd=>{if(dd.squads) delete dd.squads[E.team];if(dd.teamNames) delete dd.teamNames[E.team];});setE({text:null,name:null,msg:'Restored.',bad:false});})};})(),
       hasView:!!vrec,noView:!vrec,v:vrec?this.view(vrec):{bat:{},bowl:{},crease:[]},viewOptions,viewSel:vid||'',
       onViewChange:e=>this.setState({viewId:e.target.value}),hasNext:!!nf,nextUp,
       showFull:S.showFull&&!!vrec,full:vrec?this.full(vrec):[],toggleFull:()=>this.setState({showFull:!S.showFull}),
@@ -1505,7 +1645,7 @@ class Component extends DCLogic {
       pw,cp:cpv,
       lock:()=>{setTok(null);this.setState({unlocked:false,manual:false});},
       resetAll:()=>this.setState({rs:{open:true,pw:'',err:'',busy:false}}),
-      selVal,matchOptions,onSel:e=>this.setState({selId:e.target.value,su:{tossW:null,tossD:'bat',st:'',ns:'',bw:''},fixToss:null,fixDec:null}),
+      selVal,matchOptions,onSel:e=>this.setState({selId:e.target.value,su:{tossW:null,tossD:'bat',st:'',ns:'',bw:'',xa:null,xb:null},fixToss:null,fixDec:null}),
       modeNone,modeNew,modeSetup,modeLive,modeDone,setup,sm,done,
       onMotm:e=>{const v=e.target.value,id=selVal;this.mut(d=>{const m=d.matches[id];if(!v) delete m.motm;else{const [team,name]=v.split('|');m.motm={team,name};}});},
       teamOptions:TEAMS.map(t=>({value:t.id,label:t.emoji+' '+t.name})),customA:S.customA,customB:S.customB,sameTeams:S.customA===S.customB,

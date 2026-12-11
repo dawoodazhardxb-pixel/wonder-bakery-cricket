@@ -7,7 +7,7 @@ Scores are stored in a free Google Firebase database. Viewers see every ball liv
 1. Go to https://console.firebase.google.com and sign in with a Google account.
 2. Click **Create a project**, name it `wonder-bakery-cricket`, and turn Google Analytics off.
 3. Left menu: **Build > Realtime Database > Create database**. Pick a location (Singapore is closest to Dubai), choose **Start in locked mode**.
-4. Open the **Rules** tab, delete what is there, paste the text of `database.rules.json`, put the scorer email in place of both `PUT-SCORER-EMAIL-HERE` (all lower case), then **Publish**.
+4. Open the **Rules** tab, delete what is there, paste the text of `database.rules.json`, check the scorer and master emails in it are yours (all lower case), then **Publish**.
 5. Left menu: **Build > Authentication > Get started > Email/Password**, switch it on, **Save**.
 6. **Users** tab > **Add user**: type the scorer email and a strong password (letters, numbers and symbols all work). This is the scorer password.
 7. Click the gear > **Project settings**. Under **Your apps**, click the `</>` (Web) button, name it `scoreboard`, and register it. Copy the `apiKey` value it shows.
@@ -26,5 +26,7 @@ Open `config.js` in Notepad (or TextEdit) and paste the database address, the ap
 ## 4. Use it
 - **Viewers:** send the plain link on WhatsApp. It works on any phone or laptop.
 - **Scorer:** open the link with `#scorer` at the end (for example `https://wonderbakery-cricket.netlify.app/#scorer`) and log in with the scorer email and password. The device stays logged in until you press **Lock**.
-- Change the password from the Scorer tab (Live link for everyone > Change password), or in Firebase > Authentication > Users.
+- **Master (hidden):** open the link with `#master` at the end and log in with `master@wonder-bakery-cricket.firebaseapp.com`. Master is not shown to viewers or the scorer. Only master can change the scorer password (Master tab), change its own password, edit teams and players, change a started match's Playing XI (Scorer > Fix mistakes) and reset all data.
+- Each match starts with each team's Playing XI (11 of 13) picked on the Scorer tab.
+- Passwords can also be reset in Firebase > Authentication > Users.
 - If the internet drops, scoring keeps working on the scorer's phone and the balls are sent when it reconnects.
