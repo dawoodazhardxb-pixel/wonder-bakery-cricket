@@ -868,8 +868,8 @@ a:hover{color:#6B4300}
   <div style="position:fixed;inset:0;z-index:60;background:rgba(22,25,30,0.55);display:flex;align-items:center;justify-content:center;padding:12px">
     <form onSubmit="{{ rsGo }}" role="dialog" aria-modal="true" style="width:100%;max-width:440px;background:#FFFFFF;border:1px solid #D9DDE3;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px">
       <span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px;text-transform:uppercase;color:#B4232A">Reset all tournament data?</span>
-      <span style="font-size:15px;line-height:1.5;color:#3D434B">This deletes every match, score and bracket result for everyone, and it cannot be undone. Type the scorer password to confirm.</span>
-      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Scorer password
+      <span style="font-size:15px;line-height:1.5;color:#3D434B">This deletes every match, score and bracket result for everyone, and it cannot be undone. Master permission is needed: type the master password again to confirm.</span>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A626D">Master password
         <input type="password" value="{{ rsPw }}" onChange="{{ rsOn }}" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck="false" style="width:100%;background:#F5F6F8;color:#16191E;border:1px solid #CBD0D7;border-radius:10px;padding:13px 12px;font-size:17px;font-weight:500;text-transform:none;letter-spacing:0">
       </label>
       <sc-if value="{{ rsHasErr }}"><span style="color:#B4232A;font-size:14px;font-weight:700">{{ rsErr }}</span></sc-if>
@@ -1190,7 +1190,8 @@ class Component extends DCLogic {
   async rsSubmit(){
     const rs=this.state.rs,t=getTok(),set=o=>this.setState({rs:Object.assign({},this.state.rs,o)});
     if(!t) return set({err:'Log in again first.'});
-    if(!rs.pw) return set({err:'Type the scorer password.'});
+    if(!this.isMaster()) return set({err:'Only master can reset all data.'});
+    if(!rs.pw) return set({err:'Type the master password.'});
     set({busy:true,err:''});
     try{await this.signIn(t.email,rs.pw);}
     catch(e){return set({busy:false,pw:'',err:e.many?'Too many tries. Wait a few minutes.':e.auth?'Wrong password. Nothing was deleted.':'Could not reach the login server. Nothing was deleted.'});}
@@ -1289,6 +1290,7 @@ class Component extends DCLogic {
   }
   confirmEnd(){
     const id=this.sel(),{winner,motm}=this.state.pick,MB=this.MB();if(!winner) return;
+    this.ask('End this match and declare '+T(winner).name+' the winner?','Yes, end match',()=>{
     this.mut(d=>{
       const m=d.matches[id];if(!m) return;
       let txt=T(winner).name+' declared winner';
@@ -1296,7 +1298,7 @@ class Component extends DCLogic {
       m.status='done';m.winner=winner;m.result=txt;m.endAt=Date.now();d.liveId=id;
       if(motm){const [team,name]=motm.split('|');m.motm={team,name};}
     });
-    this.setState({modal:null});
+    this.setState({modal:null});});
   }
   confirmBowler(){
     const id=this.sel(),bw=this.state.pick.bw;if(!bw) return;
@@ -1330,22 +1332,26 @@ class Component extends DCLogic {
   }
   reopen(){
     const id=this.sel(),MB=this.MB();
+    this.ask('Reopen this match? The result and winner will be cleared so scoring can continue.','Yes, reopen',()=>
     this.mut(d=>{
       const m=d.matches[id];if(!m) return;
       if(!m.inns){delete d.matches[id];return;}
       const s=stats(m.inns[m.cur]),ended=m.cur===1&&(s.runs>stats(m.inns[0]).runs||s.legal>=MB||s.w>=10);
       m.status=ended?'result':'live';m.winner='';m.result='';m.manual=false;m.endAt=null;d.liveId=id;
-    });
+    }));
   }
   setWinner(fid,t){
     if(!this.state.manual||!t) return;
     const [a,b]=fixTeams(this.state.data,fid);if(!a||!b) return;
+    const r0=this.state.data.matches[fid];if(r0&&(r0.status==='live'||r0.status==='result')) return;
+    const un=r0&&r0.status==='done'&&r0.winner===t;
+    this.ask(un?'Clear the winner of this match?':'Set '+T(t).name+' as the winner of this match?',un?'Yes, clear':'Yes, set winner',()=>
     this.mut(d=>{
       const r=d.matches[fid];
       if(r&&(r.status==='live'||r.status==='result')) return;
       if(r&&r.status==='done'&&r.winner===t){if(r.manual&&!r.inns) delete d.matches[fid];return;}
       d.matches[fid]=Object.assign({},r||{},{id:fid,teamA:a,teamB:b,status:'done',winner:t,result:T(t).name+' advanced (set manually)',manual:true});
-    });
+    }));
   }
   editInn(fn){const id=this.sel();this.mut(d=>{const m=d.matches[id];if(m&&m.inns) fn(m.inns[m.cur],m);});}
   rename(i,side,from,to){
